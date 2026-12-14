@@ -1,0 +1,6 @@
+{
+  "name": "TN Career, Startup & Prep Hub",
+  "description": "Tamil Nadu's inclusive career, startup referral, aptitude & DSA preparation, and Tamil/English AI career mentorship platform for college students, graduates, job seekers, and founders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

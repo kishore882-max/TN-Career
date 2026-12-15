@@ -1,0 +1,3014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prep Hub — Coding Practice</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #121821;
+      --surface-2: #18202c;
+      --border: #253041;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --easy: #22c55e;
+      --medium: #f59e0b;
+      --hard: #ef4444;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 20, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #052e16;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover { color: var(--text); background: var(--surface); }
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .user-chip strong { color: var(--text); font-weight: 600; }
+    .score-pill {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Notice Banner */
+    .notice-bar {
+      max-width: 1280px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+    }
+
+    .notice-inner {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+
+    .notice-close {
+      background: transparent;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 2px 6px;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .page-title { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
+    .page-sub { color: var(--muted); font-size: 0.9rem; margin-top: 3px; }
+
+    /* Filters */
+    .filters {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+      background: var(--surface);
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .input, .select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input:focus, .select:focus { border-color: var(--accent); }
+
+    /* Topic Sections & Problem Cards */
+    .topic-section { margin-bottom: 28px; }
+
+    .topic-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topic-name { font-size: 1.05rem; font-weight: 600; }
+    .topic-count {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .problem-card:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      transform: translateY(-1px);
+    }
+
+    .problem-card.solved {
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title { font-weight: 600; font-size: 0.96rem; }
+
+    .solved-tick {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .badge-Easy { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+    .badge-Medium { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+    .badge-Hard { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+
+    .points-text {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) { border-color: #3f4f66; background: #202a38; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #052e16;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #052e16;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.25); }
+
+    /* Problem Workspace */
+    .workspace-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .statement-body {
+      color: #d1d9e0;
+      font-size: 0.93rem;
+      margin: 14px 0 18px;
+      white-space: pre-line;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 16px 0 8px;
+    }
+
+    .example-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    .example-box div + div { margin-top: 4px; }
+    .example-box span { color: var(--muted); }
+
+    .constraints-list {
+      padding-left: 18px;
+      color: #c9d1d9;
+      font-size: 0.86rem;
+    }
+    .constraints-list li { margin-bottom: 4px; font-family: var(--mono); font-size: 0.8rem; }
+
+    .hint-item {
+      background: rgba(34, 197, 94, 0.07);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      margin-bottom: 8px;
+      color: #dcfce7;
+    }
+
+    /* Code Editor */
+    .editor-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .editor-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .code-textarea {
+      width: 100%;
+      min-height: 290px;
+      resize: vertical;
+      background: #080b0f;
+      color: #e6edf3;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      tab-size: 2;
+      outline: none;
+    }
+
+    .code-textarea:focus { border-color: var(--accent); }
+
+    /* Results & Alerts */
+    .result-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .banner-success {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    .banner-error {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .error-detail {
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 400;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .summary-row {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .test-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .test-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    .test-item.pass { border-color: rgba(34, 197, 94, 0.45); }
+    .test-item.fail { border-color: rgba(239, 68, 68, 0.45); }
+
+    .test-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .status-pass { color: #4ade80; font-family: var(--mono); }
+    .status-fail { color: #f87171; font-family: var(--mono); }
+    .status-pending { color: var(--muted); font-family: var(--mono); }
+
+    .test-kv {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: grid;
+      gap: 3px;
+      word-break: break-word;
+    }
+    .test-kv span { color: var(--muted); }
+
+    /* Profile Page */
+    .profile-top-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .donut-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .donut-box {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      flex-shrink: 0;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .donut-num { font-size: 1.55rem; font-weight: 800; font-family: var(--mono); }
+    .donut-label { font-size: 0.74rem; color: var(--muted); }
+
+    .diff-breakdown {
+      flex: 1;
+      min-width: 190px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .diff-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+    }
+
+    .diff-row strong { font-family: var(--mono); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 14px;
+    }
+
+    .stat-label { font-size: 0.78rem; color: var(--muted); }
+    .stat-value { font-size: 1.35rem; font-weight: 800; font-family: var(--mono); margin-top: 2px; }
+    .stat-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .continue-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Heatmap */
+    .heatmap-panel { margin-bottom: 18px; }
+    .heatmap-scroll { overflow-x: auto; padding-bottom: 6px; }
+    .heatmap-months {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 14px;
+      gap: 3px;
+      margin-left: 34px;
+      margin-bottom: 6px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      height: 15px;
+    }
+
+    .heatmap-body { display: flex; gap: 6px; }
+    .heatmap-days {
+      display: grid;
+      grid-template-rows: repeat(7, 14px);
+      gap: 3px;
+      font-size: 0.68rem;
+      color: var(--muted);
+      width: 28px;
+      line-height: 14px;
+    }
+
+    .heatmap-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(7, 14px);
+      grid-auto-columns: 14px;
+      gap: 3px;
+    }
+
+    .heat-cell {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: #161d27;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+    }
+
+    .heat-cell.l1 { background: #14532d; }
+    .heat-cell.l2 { background: #15803d; }
+    .heat-cell.l3 { background: #22c55e; }
+    .heat-cell.l4 { background: #4ade80; }
+    .heat-cell.empty { visibility: hidden; }
+
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .monthly-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .month-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      font-family: var(--mono);
+      color: var(--muted);
+    }
+
+    .month-chip.has-activity {
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .legend-squares { display: inline-flex; align-items: center; gap: 4px; }
+
+    .heat-tooltip {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      background: #05080c;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+
+    .profile-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+    }
+
+    .topic-bar-item { margin-bottom: 12px; }
+    .topic-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      margin-bottom: 5px;
+    }
+    .topic-bar-head span:last-child { font-family: var(--mono); color: var(--muted); }
+    .bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .activity-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .activity-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    .activity-date { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); white-space: nowrap; }
+
+    /* Leaderboard Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    tr:last-child td { border-bottom: none; }
+    tr.current-user {
+      background: rgba(34, 197, 94, 0.12);
+    }
+    tr.current-user td { font-weight: 700; color: #dcfce7; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .modal-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+    .modal-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid, .profile-top-grid, .profile-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+      .filters { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-wrap { height: auto; padding: 10px 14px; flex-wrap: wrap; }
+      .user-chip .name-label { display: none; }
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" id="brandHome" tabindex="0" role="button" aria-label="Go to Problems">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Prep Hub</span>
+      </div>
+      <nav aria-label="Main navigation">
+        <button class="nav-btn active" data-page="problems">Problems</button>
+        <button class="nav-btn" data-page="profile">Profile</button>
+        <button class="nav-btn" data-page="leaderboard">Leaderboard</button>
+      </nav>
+      <div class="user-chip">
+        <span class="name-label"><strong id="navUserName">Student</strong></span>
+        <span class="score-pill" id="navScore">0 pts</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice-bar" id="noticeBar" style="display:none;">
+    <div class="notice-inner">
+      <span id="noticeText"></span>
+      <button class="notice-close" id="noticeClose" aria-label="Dismiss notice">✕</button>
+    </div>
+  </div>
+
+  <main id="appRoot"></main>
+
+  <div class="heat-tooltip" id="heatTooltip"></div>
+
+  <!-- First Visit Name Modal -->
+  <div class="modal-backdrop" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+    <div class="modal-box">
+      <h2 class="modal-title" id="nameModalTitle">Welcome to Prep Hub</h2>
+      <p class="modal-desc">Enter your name to track your solved problems, streaks, and leaderboard rank locally in this browser.</p>
+      <form id="nameForm">
+        <input class="input" id="nameInput" type="text" maxlength="40" placeholder="e.g. Aarav / Priya" required />
+        <div class="modal-actions">
+          <button type="button" class="btn" id="cancelNameBtn" style="display:none;">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Name</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reset Progress Confirmation Modal -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box">
+      <h2 class="modal-title" id="resetModalTitle">Reset All Progress?</h2>
+      <p class="modal-desc">This clears your solved problems, score, streaks, saved code, and activity history from localStorage. This cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="cancelResetBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmResetBtn">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PROBLEMS ARRAY (Add more problems here without changing any other code)
+    // Points: Easy = 25, Medium = 20, Hard = 15
+    // First 2 testCases are visible; the remaining 3 are hidden.
+    // =========================================================================
+    const PROBLEMS = [
+      // -------------------- CONDITIONALS --------------------
+      {
+        id: "cond-1",
+        title: "Classify Number Sign",
+        topic: "Conditionals",
+        difficulty: "Easy",
+        statement: "Given an integer n, return \"Positive\" if n > 0, \"Negative\" if n < 0, or \"Zero\" if n === 0.",
+        examples: [
+          { input: "n = 7", output: "\"Positive\"" },
+          { input: "n = -3", output: "\"Negative\"" }
+        ],
+        constraints: ["-10^9 <= n <= 10^9"],
+        hints: [
+          "Check n > 0 first, then n < 0.",
+          "If neither condition is true, the number must be 0."
+        ],
+        starterCode: "function classifyNumber(n) {\n  // Return \"Positive\", \"Negative\", or \"Zero\"\n  \n}",
+        testCases: [
+          { input: [7], expected: "Positive" },
+          { input: [-3], expected: "Negative" },
+          { input: [0], expected: "Zero" },
+          { input: [1000000], expected: "Positive" },
+          { input: [-999], expected: "Negative" }
+        ]
+      },
+      {
+        id: "cond-2",
+        title: "Leap Year Checker",
+        topic: "Conditionals",
+        difficulty: "Medium",
+        statement: "Given a year (positive integer), return true if it is a leap year and false otherwise.\nA year is a leap year if it is divisible by 400, OR divisible by 4 and NOT divisible by 100.",
+        examples: [
+          { input: "year = 2024", output: "true" },
+          { input: "year = 1900", output: "false" }
+        ],
+        constraints: ["1 <= year <= 9999"],
+        hints: [
+          "Check divisibility by 400 first or combine conditions using || and &&.",
+          "Century years like 1900 and 2100 are not leap years, but 2000 is."
+        ],
+        starterCode: "function isLeapYear(year) {\n  // Return true or false\n  \n}",
+        testCases: [
+          { input: [2024], expected: true },
+          { input: [1900], expected: false },
+          { input: [2000], expected: true },
+          { input: [2023], expected: false },
+          { input: [2400], expected: true }
+        ]
+      },
+      {
+        id: "cond-3",
+        title: "Triangle Classifier",
+        topic: "Conditionals",
+        difficulty: "Hard",
+        statement: "Given three integers a, b, and c representing side lengths, return:\n- \"Invalid\" if any side <= 0 or the triangle inequality fails (sum of any two sides <= third side).\n- \"Equilateral\" if all three sides are equal.\n- \"Isosceles\" if exactly two sides are equal.\n- \"Scalene\" if all three sides are different.",
+        examples: [
+          { input: "a = 3, b = 3, c = 3", output: "\"Equilateral\"" },
+          { input: "a = 1, b = 2, c = 3", output: "\"Invalid\"" }
+        ],
+        constraints: ["-10^5 <= a, b, c <= 10^5"],
+        hints: [
+          "Validate positive lengths and all three inequalities: a+b>c, a+c>b, b+c>a.",
+          "Check Equilateral before Isosceles so three equal sides aren't mislabeled."
+        ],
+        starterCode: "function classifyTriangle(a, b, c) {\n  // Return \"Invalid\", \"Equilateral\", \"Isosceles\", or \"Scalene\"\n  \n}",
+        testCases: [
+          { input: [3, 3, 3], expected: "Equilateral" },
+          { input: [1, 2, 3], expected: "Invalid" },
+          { input: [5, 5, 8], expected: "Isosceles" },
+          { input: [3, 4, 5], expected: "Scalene" },
+          { input: [-2, 4, 5], expected: "Invalid" }
+        ]
+      },
+
+      // -------------------- ARRAYS --------------------
+      {
+        id: "arr-1",
+        title: "Maximum Element in Array",
+        topic: "Arrays",
+        difficulty: "Easy",
+        statement: "Given a non-empty array of integers nums, return the largest integer in the array.",
+        examples: [
+          { input: "nums = [3, 9, 2, 5]", output: "9" },
+          { input: "nums = [-10, -3, -7]", output: "-3" }
+        ],
+        constraints: ["1 <= nums.length <= 10^4", "-10^9 <= nums[i] <= 10^9"],
+        hints: [
+          "Initialize best = nums[0], NOT 0, so negative arrays work properly.",
+          "Loop from index 1 to the end and update best whenever nums[i] > best."
+        ],
+        starterCode: "function maxElement(nums) {\n  // Return the maximum integer in nums\n  \n}",
+        testCases: [
+          { input: [[3, 9, 2, 5]], expected: 9 },
+          { input: [[-10, -3, -7]], expected: -3 },
+          { input: [[42]], expected: 42 },
+          { input: [[0, 0, 0]], expected: 0 },
+          { input: [[12, 99, 100, 4, -50]], expected: 100 }
+        ]
+      },
+      {
+        id: "arr-2",
+        title: "Product of Array Except Self",
+        topic: "Arrays",
+        difficulty: "Medium",
+        statement: "Given an integer array nums, return an array answer such that answer[i] is equal to the product of all the elements of nums except nums[i]. Solve it without using division.",
+        examples: [
+          { input: "nums = [1, 2, 3, 4]", output: "[24, 12, 8, 6]" },
+          { input: "nums = [-1, 1, 0, -3, 3]", output: "[0, 0, 9, 0, 0]" }
+        ],
+        constraints: ["2 <= nums.length <= 10^4", "Product fits in safe JS integer"],
+        hints: [
+          "Build prefix products from left to right into the result array.",
+          "Then sweep right to left multiplying by a running suffix product (convert -0 to 0 if needed)."
+        ],
+        starterCode: "function productExceptSelf(nums) {\n  // Return array of products except self\n  \n}",
+        testCases: [
+          { input: [[1, 2, 3, 4]], expected: [24, 12, 8, 6] },
+          { input: [[-1, 1, 0, -3, 3]], expected: [0, 0, 9, 0, 0] },
+          { input: [[2, 3]], expected: [3, 2] },
+          { input: [[0, 0, 5]], expected: [0, 0, 0] },
+          { input: [[5, -2, 4]], expected: [-8, 20, -10] }
+        ]
+      },
+      {
+        id: "arr-3",
+        title: "First Missing Positive",
+        topic: "Arrays",
+        difficulty: "Hard",
+        statement: "Given an unsorted integer array nums, return the smallest positive integer (>= 1) that does not appear in nums.",
+        examples: [
+          { input: "nums = [3, 4, -1, 1]", output: "2" },
+          { input: "nums = [1, 2, 0]", output: "3" }
+        ],
+        constraints: ["1 <= nums.length <= 10^5", "-10^6 <= nums[i] <= 10^6"],
+        hints: [
+          "The answer must lie in the range [1, nums.length + 1].",
+          "Place each valid value x (1 <= x <= n) at index x - 1 using cyclic swaps, or check membership in a Set."
+        ],
+        starterCode: "function firstMissingPositive(nums) {\n  // Return the smallest missing positive integer\n  \n}",
+        testCases: [
+          { input: [[3, 4, -1, 1]], expected: 2 },
+          { input: [[1, 2, 0]], expected: 3 },
+          { input: [[7, 8, 9, 11]], expected: 1 },
+          { input: [[1, 2, 3, 4, 5]], expected: 6 },
+          { input: [[2, 1]], expected: 3 }
+        ]
+      },
+
+      // -------------------- STRINGS --------------------
+      {
+        id: "str-1",
+        title: "Reverse String",
+        topic: "Strings",
+        difficulty: "Easy",
+        statement: "Given a string s, return the string reversed.",
+        examples: [
+          { input: "s = \"hello\"", output: "\"olleh\"" },
+          { input: "s = \"PrepHub\"", output: "\"buHperP\"" }
+        ],
+        constraints: ["0 <= s.length <= 10^5"],
+        hints: [
+          "Iterate backwards from s.length - 1 down to 0, or split, reverse, and join."
+        ],
+        starterCode: "function reverseString(s) {\n  // Return reversed string\n  \n}",
+        testCases: [
+          { input: ["hello"], expected: "olleh" },
+          { input: ["PrepHub"], expected: "buHperP" },
+          { input: [""], expected: "" },
+          { input: ["a"], expected: "a" },
+          { input: ["12345"], expected: "54321" }
+        ]
+      },
+      {
+        id: "str-2",
+        title: "Longest Substring Without Repeating Characters",
+        topic: "Strings",
+        difficulty: "Medium",
+        statement: "Given a string s, return the length of the longest substring that contains no repeating characters.",
+        examples: [
+          { input: "s = \"abcabcbb\"", output: "3" },
+          { input: "s = \"bbbbb\"", output: "1" }
+        ],
+        constraints: ["0 <= s.length <= 5 * 10^4"],
+        hints: [
+          "Use a sliding window [left, right] with a Map storing each character's last seen index.",
+          "When you see a duplicate inside the window, move left to Math.max(left, lastSeen + 1)."
+        ],
+        starterCode: "function lengthOfLongestSubstring(s) {\n  // Return maximum length of substring without repeats\n  \n}",
+        testCases: [
+          { input: ["abcabcbb"], expected: 3 },
+          { input: ["bbbbb"], expected: 1 },
+          { input: ["pwwkew"], expected: 3 },
+          { input: [""], expected: 0 },
+          { input: ["abcdef"], expected: 6 }
+        ]
+      },
+      {
+        id: "str-3",
+        title: "Minimum Window Substring",
+        topic: "Strings",
+        difficulty: "Hard",
+        statement: "Given two strings s and t, return the shortest substring of s that contains every character of t (including duplicates). If no such substring exists, return \"\".",
+        examples: [
+          { input: "s = \"ADOBECODEBANC\", t = \"ABC\"", output: "\"BANC\"" },
+          { input: "s = \"a\", t = \"aa\"", output: "\"\"" }
+        ],
+        constraints: ["1 <= s.length, t.length <= 10^4", "Unique shortest window guaranteed when one exists"],
+        hints: [
+          "Count required character frequencies from t.",
+          "Expand the right pointer until all characters are satisfied, then shrink from the left while staying valid."
+        ],
+        starterCode: "function minWindow(s, t) {\n  // Return minimum window substring or \"\"\n  \n}",
+        testCases: [
+          { input: ["ADOBECODEBANC", "ABC"], expected: "BANC" },
+          { input: ["a", "aa"], expected: "" },
+          { input: ["a", "a"], expected: "a" },
+          { input: ["aaflslflsldkalskaaa", "aaa"], expected: "aaa" },
+          { input: ["XYZABBC", "ABC"], expected: "ABBC" }
+        ]
+      },
+
+      // -------------------- HASHING --------------------
+      {
+        id: "hash-1",
+        title: "Two Sum",
+        topic: "Hashing",
+        difficulty: "Easy",
+        statement: "Given an array of integers nums and an integer target, return the 0-based indices [i, j] (i < j) of the two numbers that add up to target. Exactly one valid pair exists.",
+        examples: [
+          { input: "nums = [2, 7, 11, 15], target = 9", output: "[0, 1]" },
+          { input: "nums = [3, 2, 4], target = 6", output: "[1, 2]" }
+        ],
+        constraints: ["2 <= nums.length <= 10^4"],
+        hints: [
+          "Use a Map to remember each value and its index as you iterate.",
+          "For nums[i], check if target - nums[i] is already in the Map."
+        ],
+        starterCode: "function twoSum(nums, target) {\n  // Return [i, j]\n  \n}",
+        testCases: [
+          { input: [[2, 7, 11, 15], 9], expected: [0, 1] },
+          { input: [[3, 2, 4], 6], expected: [1, 2] },
+          { input: [[3, 3], 6], expected: [0, 1] },
+          { input: [[-1, -2, -3, -4, -5], -8], expected: [2, 4] },
+          { input: [[10, 20, 30, 40], 70], expected: [2, 3] }
+        ]
+      },
+      {
+        id: "hash-2",
+        title: "Valid Anagram",
+        topic: "Hashing",
+        difficulty: "Medium",
+        statement: "Given two strings s and t, return true if t is an anagram of s (same character frequencies), and false otherwise.",
+        examples: [
+          { input: "s = \"anagram\", t = \"nagaram\"", output: "true" },
+          { input: "s = \"rat\", t = \"car\"", output: "false" }
+        ],
+        constraints: ["0 <= s.length, t.length <= 5 * 10^4"],
+        hints: [
+          "If s.length !== t.length, immediately return false.",
+          "Count characters of s in an object/Map, then decrement while looping over t."
+        ],
+        starterCode: "function isAnagram(s, t) {\n  // Return true or false\n  \n}",
+        testCases: [
+          { input: ["anagram", "nagaram"], expected: true },
+          { input: ["rat", "car"], expected: false },
+          { input: ["listen", "silent"], expected: true },
+          { input: ["aacc", "ccac"], expected: false },
+          { input: ["", ""], expected: true }
+        ]
+      },
+      {
+        id: "hash-3",
+        title: "Subarray Sum Equals K",
+        topic: "Hashing",
+        difficulty: "Hard",
+        statement: "Given an array of integers nums and an integer k, return the total number of contiguous subarrays whose sum equals k.",
+        examples: [
+          { input: "nums = [1, 1, 1], k = 2", output: "2" },
+          { input: "nums = [1, 2, 3], k = 3", output: "2" }
+        ],
+        constraints: ["1 <= nums.length <= 2 * 10^4", "-1000 <= nums[i] <= 1000"],
+        hints: [
+          "Maintain a running prefixSum and a Map of prefixSum -> frequency (initialized with {0: 1}).",
+          "Each time prefixSum - k exists in the Map, add its frequency to the answer."
+        ],
+        starterCode: "function subarraySum(nums, k) {\n  // Return count of subarrays summing to k\n  \n}",
+        testCases: [
+          { input: [[1, 1, 1], 2], expected: 2 },
+          { input: [[1, 2, 3], 3], expected: 2 },
+          { input: [[1, -1, 0], 0], expected: 3 },
+          { input: [[3, 4, 7, 2, -3, 1, 4, 2], 7], expected: 4 },
+          { input: [[5], 5], expected: 1 }
+        ]
+      },
+
+      // -------------------- TWO POINTERS --------------------
+      {
+        id: "tp-1",
+        title: "Valid Palindrome",
+        topic: "Two Pointers",
+        difficulty: "Easy",
+        statement: "Given a string s, return true if it is a palindrome after converting uppercase letters to lowercase and removing all non-alphanumeric characters.",
+        examples: [
+          { input: "s = \"A man, a plan, a canal: Panama\"", output: "true" },
+          { input: "s = \"race a car\"", output: "false" }
+        ],
+        constraints: ["0 <= s.length <= 10^5"],
+        hints: [
+          "Strip non-alphanumeric chars with s.toLowerCase().replace(/[^a-z0-9]/g, '').",
+          "Compare characters using left and right pointers moving inward."
+        ],
+        starterCode: "function isPalindrome(s) {\n  // Return true or false\n  \n}",
+        testCases: [
+          { input: ["A man, a plan, a canal: Panama"], expected: true },
+          { input: ["race a car"], expected: false },
+          { input: [" "], expected: true },
+          { input: ["0P"], expected: false },
+          { input: ["Madam, in Eden, I'm Adam"], expected: true }
+        ]
+      },
+      {
+        id: "tp-2",
+        title: "Container With Most Water",
+        topic: "Two Pointers",
+        difficulty: "Medium",
+        statement: "Given an array height of non-negative integers where each element represents a vertical line at index i, find two lines that together with the x-axis hold the most water. Return the maximum area.",
+        examples: [
+          { input: "height = [1, 8, 6, 2, 5, 4, 8, 3, 7]", output: "49" },
+          { input: "height = [1, 1]", output: "1" }
+        ],
+        constraints: ["2 <= height.length <= 10^5"],
+        hints: [
+          "Start pointers at left = 0 and right = height.length - 1.",
+          "Area = Math.min(height[left], height[right]) * (right - left). Always move the shorter pointer inward."
+        ],
+        starterCode: "function maxArea(height) {\n  // Return maximum water area\n  \n}",
+        testCases: [
+          { input: [[1, 8, 6, 2, 5, 4, 8, 3, 7]], expected: 49 },
+          { input: [[1, 1]], expected: 1 },
+          { input: [[4, 3, 2, 1, 4]], expected: 16 },
+          { input: [[1, 2, 1]], expected: 2 },
+          { input: [[2, 3, 10, 5, 7, 8, 9]], expected: 36 }
+        ]
+      },
+      {
+        id: "tp-3",
+        title: "Trapping Rain Water",
+        topic: "Two Pointers",
+        difficulty: "Hard",
+        statement: "Given n non-negative integers representing an elevation map where the width of each bar is 1, compute how much rain water can be trapped after raining.",
+        examples: [
+          { input: "height = [0,1,0,2,1,0,1,3,2,1,2,1]", output: "6" },
+          { input: "height = [4,2,0,3,2,5]", output: "9" }
+        ],
+        constraints: ["0 <= height.length <= 2 * 10^4"],
+        hints: [
+          "Water above index i depends on min(maxLeft, maxRight) - height[i].",
+          "Track left, right, leftMax, and rightMax in O(n) time and O(1) space."
+        ],
+        starterCode: "function trapWater(height) {\n  // Return total units of trapped rain water\n  \n}",
+        testCases: [
+          { input: [[0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]], expected: 6 },
+          { input: [[4, 2, 0, 3, 2, 5]], expected: 9 },
+          { input: [[1, 2, 3, 4]], expected: 0 },
+          { input: [[]], expected: 0 },
+          { input: [[3, 0, 2, 0, 4]], expected: 7 }
+        ]
+      },
+
+      // -------------------- STACK AND QUEUE --------------------
+      {
+        id: "sq-1",
+        title: "Valid Parentheses",
+        topic: "Stack and Queue",
+        difficulty: "Easy",
+        statement: "Given a string s containing only '(', ')', '{', '}', '[' and ']', determine if the input string is valid (every open bracket is closed by the same type in the correct order).",
+        examples: [
+          { input: "s = \"()[]{}\"", output: "true" },
+          { input: "s = \"(]\"", output: "false" }
+        ],
+        constraints: ["0 <= s.length <= 10^4"],
+        hints: [
+          "Push opening brackets onto a stack.",
+          "When encountering a closing bracket, pop from the stack and verify it matches."
+        ],
+        starterCode: "function isValidBrackets(s) {\n  // Return true or false\n  \n}",
+        testCases: [
+          { input: ["()[]{}"], expected: true },
+          { input: ["(]"], expected: false },
+          { input: ["({[]})"], expected: true },
+          { input: ["([)]"], expected: false },
+          { input: ["("], expected: false }
+        ]
+      },
+      {
+        id: "sq-2",
+        title: "Daily Temperatures",
+        topic: "Stack and Queue",
+        difficulty: "Medium",
+        statement: "Given an array of daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after day i to get a warmer temperature. If there is no future warmer day, put 0.",
+        examples: [
+          { input: "temps = [73,74,75,71,69,72,76,73]", output: "[1,1,4,2,1,1,0,0]" },
+          { input: "temps = [30,40,50,60]", output: "[1,1,1,0]" }
+        ],
+        constraints: ["1 <= temps.length <= 10^4"],
+        hints: [
+          "Use a monotonic decreasing stack storing indices of unresolved days.",
+          "While current temp > temps[stack.top], pop index j and set answer[j] = i - j."
+        ],
+        starterCode: "function dailyTemperatures(temps) {\n  // Return wait-days array\n  \n}",
+        testCases: [
+          { input: [[73, 74, 75, 71, 69, 72, 76, 73]], expected: [1, 1, 4, 2, 1, 1, 0, 0] },
+          { input: [[30, 40, 50, 60]], expected: [1, 1, 1, 0] },
+          { input: [[60, 50, 40]], expected: [0, 0, 0] },
+          { input: [[70]], expected: [0] },
+          { input: [[55, 55, 60]], expected: [2, 1, 0] }
+        ]
+      },
+      {
+        id: "sq-3",
+        title: "Sliding Window Maximum",
+        topic: "Stack and Queue",
+        difficulty: "Hard",
+        statement: "Given an array nums and a sliding window size k, return an array containing the maximum value in each contiguous window of size k as it moves from left to right.",
+        examples: [
+          { input: "nums = [1,3,-1,-3,5,3,6,7], k = 3", output: "[3,3,5,5,6,7]" },
+          { input: "nums = [1], k = 1", output: "[1]" }
+        ],
+        constraints: ["1 <= k <= nums.length <= 10^4"],
+        hints: [
+          "Maintain a monotonic deque (array of indices) whose values are strictly decreasing.",
+          "Drop indices outside [i - k + 1, i] from the front; front of deque is always the window max."
+        ],
+        starterCode: "function maxSlidingWindow(nums, k) {\n  // Return array of window maximums\n  \n}",
+        testCases: [
+          { input: [[1, 3, -1, -3, 5, 3, 6, 7], 3], expected: [3, 3, 5, 5, 6, 7] },
+          { input: [[1], 1], expected: [1] },
+          { input: [[9, 8, 7, 6], 2], expected: [9, 8, 7] },
+          { input: [[4, -2], 2], expected: [4] },
+          { input: [[2, 2, 2, 2], 2], expected: [2, 2, 2] }
+        ]
+      },
+
+      // -------------------- RECURSION --------------------
+      {
+        id: "rec-1",
+        title: "Factorial",
+        topic: "Recursion",
+        difficulty: "Easy",
+        statement: "Given a non-negative integer n, return n! (the factorial of n). Note that 0! = 1.",
+        examples: [
+          { input: "n = 5", output: "120" },
+          { input: "n = 0", output: "1" }
+        ],
+        constraints: ["0 <= n <= 12"],
+        hints: [
+          "Base case: if n <= 1 return 1.",
+          "Recursive step: return n * factorial(n - 1)."
+        ],
+        starterCode: "function factorial(n) {\n  // Return n!\n  \n}",
+        testCases: [
+          { input: [5], expected: 120 },
+          { input: [0], expected: 1 },
+          { input: [1], expected: 1 },
+          { input: [7], expected: 5040 },
+          { input: [10], expected: 3628800 }
+        ]
+      },
+      {
+        id: "rec-2",
+        title: "Power Set (Subsets)",
+        topic: "Recursion",
+        difficulty: "Medium",
+        statement: "Given an array of distinct integers nums, return all possible subsets (the power set) in the standard include/exclude backtracking order: first start with [], and at each index choose to include nums[i] recursively.",
+        examples: [
+          { input: "nums = [1, 2]", output: "[[], [1], [1, 2], [2]]" },
+          { input: "nums = [0]", output: "[[], [0]]" }
+        ],
+        constraints: ["0 <= nums.length <= 8"],
+        hints: [
+          "Use a helper backtrack(start, path) that pushes [...path] to result first.",
+          "Then loop i from start to nums.length - 1, push nums[i], recurse(i + 1), and pop."
+        ],
+        starterCode: "function subsets(nums) {\n  // Return array of all subsets\n  \n}",
+        testCases: [
+          { input: [[1, 2]], expected: [[], [1], [1, 2], [2]] },
+          { input: [[0]], expected: [[], [0]] },
+          { input: [[]], expected: [[]] },
+          { input: [[1, 2, 3]], expected: [[], [1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]] },
+          { input: [[5, 9]], expected: [[], [5], [5, 9], [9]] }
+        ]
+      },
+      {
+        id: "rec-3",
+        title: "Count N-Queens Solutions",
+        topic: "Recursion",
+        difficulty: "Hard",
+        statement: "Given an integer n, return the number of distinct ways to place n queens on an n × n chessboard so that no two queens attack each other (same row, column, or diagonal).",
+        examples: [
+          { input: "n = 4", output: "2" },
+          { input: "n = 1", output: "1" }
+        ],
+        constraints: ["1 <= n <= 9"],
+        hints: [
+          "Place one queen per row using backtracking.",
+          "Track occupied columns, main diagonals (row - col), and anti-diagonals (row + col) using Sets."
+        ],
+        starterCode: "function totalNQueens(n) {\n  // Return number of valid N-Queens arrangements\n  \n}",
+        testCases: [
+          { input: [4], expected: 2 },
+          { input: [1], expected: 1 },
+          { input: [2], expected: 0 },
+          { input: [5], expected: 10 },
+          { input: [8], expected: 92 }
+        ]
+      },
+
+      // -------------------- TREES --------------------
+      {
+        id: "tree-1",
+        title: "Maximum Depth of Binary Tree",
+        topic: "Trees",
+        difficulty: "Easy",
+        statement: "A binary tree is represented as nested objects { val, left, right } (or null for empty nodes). Return its maximum depth (number of nodes along the longest path from root to leaf).",
+        examples: [
+          { input: "root = { val: 3, left: { val: 9, left: null, right: null }, right: { val: 20, left: null, right: null } }", output: "2" },
+          { input: "root = null", output: "0" }
+        ],
+        constraints: ["Number of nodes <= 5000"],
+        hints: [
+          "If root is null, depth is 0.",
+          "Otherwise depth is 1 + Math.max(maxDepth(root.left), maxDepth(root.right))."
+        ],
+        starterCode: "function maxDepth(root) {\n  // root is { val, left, right } or null\n  \n}",
+        testCases: [
+          { input: [{ val: 3, left: { val: 9, left: null, right: null }, right: { val: 20, left: null, right: null } }], expected: 2 },
+          { input: [null], expected: 0 },
+          { input: [{ val: 1, left: null, right: null }], expected: 1 },
+          { input: [{ val: 1, left: { val: 2, left: { val: 3, left: null, right: null }, right: null }, right: null }], expected: 3 },
+          { input: [{ val: 1, left: null, right: { val: 2, left: null, right: { val: 3, left: null, right: { val: 4, left: null, right: null } } } }], expected: 4 }
+        ]
+      },
+      {
+        id: "tree-2",
+        title: "Level Order Traversal",
+        topic: "Trees",
+        difficulty: "Medium",
+        statement: "Given the root of a binary tree ({ val, left, right } or null), return its level-order traversal as a 2D array of node values grouped level by level from left to right.",
+        examples: [
+          { input: "root = { val: 1, left: { val: 2, left: null, right: null }, right: { val: 3, left: null, right: null } }", output: "[[1], [2, 3]]" },
+          { input: "root = null", output: "[]" }
+        ],
+        constraints: ["Number of nodes <= 2000"],
+        hints: [
+          "Use BFS with a queue initialized with [root].",
+          "At each iteration, process queue.length nodes for the current level and enqueue their non-null children."
+        ],
+        starterCode: "function levelOrder(root) {\n  // Return array of levels\n  \n}",
+        testCases: [
+          { input: [{ val: 1, left: { val: 2, left: null, right: null }, right: { val: 3, left: null, right: null } }], expected: [[1], [2, 3]] },
+          { input: [null], expected: [] },
+          { input: [{ val: 7, left: null, right: null }], expected: [[7]] },
+          { input: [{ val: 3, left: { val: 9, left: null, right: null }, right: { val: 20, left: { val: 15, left: null, right: null }, right: { val: 7, left: null, right: null } } }], expected: [[3], [9, 20], [15, 7]] },
+          { input: [{ val: 1, left: { val: 2, left: { val: 4, left: null, right: null }, right: null }, right: null }], expected: [[1], [2], [4]] }
+        ]
+      },
+      {
+        id: "tree-3",
+        title: "Diameter of Binary Tree",
+        topic: "Trees",
+        difficulty: "Hard",
+        statement: "Given the root of a binary tree ({ val, left, right } or null), return the length of its diameter — the largest number of edges between any two nodes in the tree (not necessarily passing through the root).",
+        examples: [
+          { input: "root = [1, 2, 3, 4, 5]", output: "3" },
+          { input: "root = [1, 2]", output: "1" }
+        ],
+        constraints: ["Number of nodes <= 5000"],
+        hints: [
+          "At every node, the longest path through that node has length leftHeight + rightHeight.",
+          "Compute height recursively while updating a shared maxDiameter variable."
+        ],
+        starterCode: "function diameterOfBinaryTree(root) {\n  // Return diameter in number of edges\n  \n}",
+        testCases: [
+          { input: [{ val: 1, left: { val: 2, left: { val: 4, left: null, right: null }, right: { val: 5, left: null, right: null } }, right: { val: 3, left: null, right: null } }], expected: 3 },
+          { input: [{ val: 1, left: { val: 2, left: null, right: null }, right: null }], expected: 1 },
+          { input: [null], expected: 0 },
+          { input: [{ val: 1, left: null, right: null }], expected: 0 },
+          { input: [{ val: 1, left: { val: 2, left: { val: 3, left: { val: 4, left: null, right: null }, right: null }, right: { val: 5, left: null, right: { val: 6, left: null, right: null } } }, right: null }], expected: 4 }
+        ]
+      },
+
+      // -------------------- GRAPHS --------------------
+      {
+        id: "graph-1",
+        title: "Find Path in Undirected Graph",
+        topic: "Graphs",
+        difficulty: "Easy",
+        statement: "Given n vertices labeled 0 to n - 1, an array of undirected edges [u, v], a source, and a destination, return true if there is a valid path from source to destination.",
+        examples: [
+          { input: "n = 3, edges = [[0,1],[1,2]], source = 0, dest = 2", output: "true" },
+          { input: "n = 4, edges = [[0,1],[2,3]], source = 0, dest = 3", output: "false" }
+        ],
+        constraints: ["1 <= n <= 2000"],
+        hints: [
+          "Build an adjacency list from edges (remember undirected means u->v and v->u).",
+          "Run BFS or DFS from source with a visited Set and check if dest is reached."
+        ],
+        starterCode: "function validPath(n, edges, source, dest) {\n  // Return true if a path exists\n  \n}",
+        testCases: [
+          { input: [3, [[0, 1], [1, 2]], 0, 2], expected: true },
+          { input: [4, [[0, 1], [2, 3]], 0, 3], expected: false },
+          { input: [1, [], 0, 0], expected: true },
+          { input: [5, [[0, 1], [1, 2], [2, 3], [3, 4]], 4, 0], expected: true },
+          { input: [5, [[0, 1], [1, 2], [3, 4]], 0, 4], expected: false }
+        ]
+      },
+      {
+        id: "graph-2",
+        title: "Number of Islands",
+        topic: "Graphs",
+        difficulty: "Medium",
+        statement: "Given an m × n 2D grid of '1's (land) and '0's (water), return the number of islands. An island is formed by connecting adjacent lands horizontally or vertically.",
+        examples: [
+          { input: "grid = [[\"1\",\"1\",\"0\"],[\"1\",\"0\",\"0\"],[\"0\",\"0\",\"1\"]]", output: "2" },
+          { input: "grid = [[\"0\",\"0\"],[\"0\",\"0\"]]", output: "0" }
+        ],
+        constraints: ["1 <= m, n <= 100"],
+        hints: [
+          "Scan every cell; when you find '1', increment count and flood-fill its connected '1's.",
+          "Mark visited land cells as '0' (or use a visited matrix) so they aren't counted again."
+        ],
+        starterCode: "function numIslands(grid) {\n  // Return number of islands\n  \n}",
+        testCases: [
+          { input: [[["1", "1", "0"], ["1", "0", "0"], ["0", "0", "1"]]], expected: 2 },
+          { input: [[["0", "0"], ["0", "0"]]], expected: 0 },
+          { input: [[["1", "1", "1"], ["0", "1", "0"], ["1", "1", "1"]]], expected: 1 },
+          { input: [[["1", "0", "1"], ["0", "1", "0"], ["1", "0", "1"]]], expected: 5 },
+          { input: [[["1"]]], expected: 1 }
+        ]
+      },
+      {
+        id: "graph-3",
+        title: "Course Schedule (Cycle Detection)",
+        topic: "Graphs",
+        difficulty: "Hard",
+        statement: "There are numCourses courses labeled 0 to numCourses - 1. Given prerequisites where [a, b] means you must take course b before course a, return true if you can finish all courses (no cycle in the dependency graph).",
+        examples: [
+          { input: "numCourses = 2, prerequisites = [[1, 0]]", output: "true" },
+          { input: "numCourses = 2, prerequisites = [[1, 0], [0, 1]]", output: "false" }
+        ],
+        constraints: ["1 <= numCourses <= 2000"],
+        hints: [
+          "Use Kahn's algorithm (BFS topological sort) with in-degree counts.",
+          "If the number of processed courses equals numCourses, there is no cycle."
+        ],
+        starterCode: "function canFinish(numCourses, prerequisites) {\n  // Return true if all courses can be completed\n  \n}",
+        testCases: [
+          { input: [2, [[1, 0]]], expected: true },
+          { input: [2, [[1, 0], [0, 1]]], expected: false },
+          { input: [4, [[1, 0], [2, 1], [3, 2]]], expected: true },
+          { input: [3, [[0, 1], [1, 2], [2, 0]]], expected: false },
+          { input: [3, []], expected: true }
+        ]
+      },
+
+      // -------------------- SORTING --------------------
+      {
+        id: "sort-1",
+        title: "Sort Colors (0s, 1s, 2s)",
+        topic: "Sorting",
+        difficulty: "Easy",
+        statement: "Given an array nums containing only 0, 1, and 2, return a sorted array with all 0s first, then 1s, then 2s.",
+        examples: [
+          { input: "nums = [2, 0, 2, 1, 1, 0]", output: "[0, 0, 1, 1, 2, 2]" },
+          { input: "nums = [2, 0, 1]", output: "[0, 1, 2]" }
+        ],
+        constraints: ["1 <= nums.length <= 10^4"],
+        hints: [
+          "Try Dutch National Flag three-pointer partitioning (low, mid, high) in O(n) time.",
+          "Counting 0s, 1s, and 2s also works in O(n)."
+        ],
+        starterCode: "function sortColors(nums) {\n  // Return sorted array of 0s, 1s, and 2s\n  \n}",
+        testCases: [
+          { input: [[2, 0, 2, 1, 1, 0]], expected: [0, 0, 1, 1, 2, 2] },
+          { input: [[2, 0, 1]], expected: [0, 1, 2] },
+          { input: [[0]], expected: [0] },
+          { input: [[2, 2, 1, 1, 0, 0]], expected: [0, 0, 1, 1, 2, 2] },
+          { input: [[1, 0, 1, 2]], expected: [0, 1, 1, 2] }
+        ]
+      },
+      {
+        id: "sort-2",
+        title: "Merge Overlapping Intervals",
+        topic: "Sorting",
+        difficulty: "Medium",
+        statement: "Given an array of intervals [start, end], merge all overlapping intervals and return an array of non-overlapping intervals sorted by start time.",
+        examples: [
+          { input: "intervals = [[1,3],[2,6],[8,10],[15,18]]", output: "[[1,6],[8,10],[15,18]]" },
+          { input: "intervals = [[1,4],[4,5]]", output: "[[1,5]]" }
+        ],
+        constraints: ["1 <= intervals.length <= 10^4"],
+        hints: [
+          "Sort intervals by start value ascending first.",
+          "Compare each interval's start with the end of the last merged interval."
+        ],
+        starterCode: "function mergeIntervals(intervals) {\n  // Return merged intervals\n  \n}",
+        testCases: [
+          { input: [[[1, 3], [2, 6], [8, 10], [15, 18]]], expected: [[1, 6], [8, 10], [15, 18]] },
+          { input: [[[1, 4], [4, 5]]], expected: [[1, 5]] },
+          { input: [[[5, 7], [1, 3]]], expected: [[1, 3], [5, 7]] },
+          { input: [[[1, 10], [2, 3], [4, 8]]], expected: [[1, 10]] },
+          { input: [[[2, 3]]], expected: [[2, 3]] }
+        ]
+      },
+      {
+        id: "sort-3",
+        title: "Count Inversions",
+        topic: "Sorting",
+        difficulty: "Hard",
+        statement: "Given an integer array nums, return the number of inversions: pairs (i, j) such that i < j and nums[i] > nums[j].",
+        examples: [
+          { input: "nums = [2, 4, 1, 3, 5]", output: "3" },
+          { input: "nums = [1, 2, 3]", output: "0" }
+        ],
+        constraints: ["0 <= nums.length <= 10^4"],
+        hints: [
+          "Modify Merge Sort: whenever an element from the right half is placed before the left half, add remaining left-half elements to the inversion count."
+        ],
+        starterCode: "function countInversions(nums) {\n  // Return total inversion count\n  \n}",
+        testCases: [
+          { input: [[2, 4, 1, 3, 5]], expected: 3 },
+          { input: [[1, 2, 3]], expected: 0 },
+          { input: [[5, 4, 3, 2, 1]], expected: 10 },
+          { input: [[1]], expected: 0 },
+          { input: [[3, 1, 2]], expected: 2 }
+        ]
+      },
+
+      // -------------------- BINARY SEARCH --------------------
+      {
+        id: "bs-1",
+        title: "Classic Binary Search",
+        topic: "Binary Search",
+        difficulty: "Easy",
+        statement: "Given a sorted ascending array of unique integers nums and a target integer, return the index of target if found, otherwise return -1.",
+        examples: [
+          { input: "nums = [-1,0,3,5,9,12], target = 9", output: "4" },
+          { input: "nums = [-1,0,3,5,9,12], target = 2", output: "-1" }
+        ],
+        constraints: ["1 <= nums.length <= 10^4", "O(log n) target runtime"],
+        hints: [
+          "Keep lo = 0 and hi = nums.length - 1, compute mid = Math.floor((lo + hi) / 2).",
+          "Narrow to right half when nums[mid] < target, or left half when nums[mid] > target."
+        ],
+        starterCode: "function binarySearch(nums, target) {\n  // Return index of target or -1\n  \n}",
+        testCases: [
+          { input: [[-1, 0, 3, 5, 9, 12], 9], expected: 4 },
+          { input: [[-1, 0, 3, 5, 9, 12], 2], expected: -1 },
+          { input: [[5], 5], expected: 0 },
+          { input: [[1, 3, 5, 7], 1], expected: 0 },
+          { input: [[1, 3, 5, 7], 7], expected: 3 }
+        ]
+      },
+      {
+        id: "bs-2",
+        title: "Search in Rotated Sorted Array",
+        topic: "Binary Search",
+        difficulty: "Medium",
+        statement: "An ascending array of distinct integers was rotated at an unknown pivot (e.g. [4,5,6,7,0,1,2]). Return the index of target, or -1 if it is not present.",
+        examples: [
+          { input: "nums = [4,5,6,7,0,1,2], target = 0", output: "4" },
+          { input: "nums = [4,5,6,7,0,1,2], target = 3", output: "-1" }
+        ],
+        constraints: ["1 <= nums.length <= 10^4"],
+        hints: [
+          "At every mid, at least one half ([lo..mid] or [mid..hi]) is strictly sorted.",
+          "Check if target lies within the sorted half to decide which side to keep."
+        ],
+        starterCode: "function searchRotated(nums, target) {\n  // Return index of target or -1\n  \n}",
+        testCases: [
+          { input: [[4, 5, 6, 7, 0, 1, 2], 0], expected: 4 },
+          { input: [[4, 5, 6, 7, 0, 1, 2], 3], expected: -1 },
+          { input: [[1], 0], expected: -1 },
+          { input: [[6, 7, 1, 2, 3, 4, 5], 6], expected: 0 },
+          { input: [[3, 1], 1], expected: 1 }
+        ]
+      },
+      {
+        id: "bs-3",
+        title: "Median of Two Sorted Arrays",
+        topic: "Binary Search",
+        difficulty: "Hard",
+        statement: "Given two sorted arrays nums1 and nums2 of integers, return the median of the two sorted arrays combined.",
+        examples: [
+          { input: "nums1 = [1, 3], nums2 = [2]", output: "2" },
+          { input: "nums1 = [1, 2], nums2 = [3, 4]", output: "2.5" }
+        ],
+        constraints: ["0 <= nums1.length, nums2.length <= 10^4", "Combined length >= 1"],
+        hints: [
+          "Binary search the partition index on the shorter array so left halves have (m+n+1)/2 elements.",
+          "Ensure maxLeftA <= minRightB and maxLeftB <= minRightA."
+        ],
+        starterCode: "function findMedianSortedArrays(nums1, nums2) {\n  // Return median as a number\n  \n}",
+        testCases: [
+          { input: [[1, 3], [2]], expected: 2 },
+          { input: [[1, 2], [3, 4]], expected: 2.5 },
+          { input: [[], [1]], expected: 1 },
+          { input: [[0, 0], [0, 0]], expected: 0 },
+          { input: [[1, 4, 7], [2, 3, 5, 6]], expected: 4 }
+        ]
+      },
+
+      // -------------------- DYNAMIC PROGRAMMING --------------------
+      {
+        id: "dp-1",
+        title: "Climbing Stairs",
+        topic: "Dynamic Programming",
+        difficulty: "Easy",
+        statement: "You are climbing a staircase with n steps. Each time you can climb either 1 or 2 steps. Return how many distinct ways you can reach the top.",
+        examples: [
+          { input: "n = 3", output: "3" },
+          { input: "n = 5", output: "8" }
+        ],
+        constraints: ["1 <= n <= 45"],
+        hints: [
+          "ways(n) = ways(n - 1) + ways(n - 2), with ways(1) = 1 and ways(2) = 2.",
+          "Compute iteratively in O(n) time and O(1) space."
+        ],
+        starterCode: "function climbStairs(n) {\n  // Return number of distinct ways\n  \n}",
+        testCases: [
+          { input: [3], expected: 3 },
+          { input: [5], expected: 8 },
+          { input: [1], expected: 1 },
+          { input: [2], expected: 2 },
+          { input: [10], expected: 89 }
+        ]
+      },
+      {
+        id: "dp-2",
+        title: "Coin Change (Minimum Coins)",
+        topic: "Dynamic Programming",
+        difficulty: "Medium",
+        statement: "Given an array of coin denominations coins and a target amount, return the fewest number of coins needed to make up that amount. If it cannot be made, return -1.",
+        examples: [
+          { input: "coins = [1, 2, 5], amount = 11", output: "3" },
+          { input: "coins = [2], amount = 3", output: "-1" }
+        ],
+        constraints: ["0 <= amount <= 10^4", "1 <= coins.length <= 12"],
+        hints: [
+          "Create dp array of size amount + 1 filled with Infinity, with dp[0] = 0.",
+          "For each a from 1 to amount, dp[a] = min(dp[a], dp[a - coin] + 1) for each coin <= a."
+        ],
+        starterCode: "function coinChange(coins, amount) {\n  // Return minimum number of coins or -1\n  \n}",
+        testCases: [
+          { input: [[1, 2, 5], 11], expected: 3 },
+          { input: [[2], 3], expected: -1 },
+          { input: [[1], 0], expected: 0 },
+          { input: [[1, 3, 4], 6], expected: 2 },
+          { input: [[2, 5, 10], 27], expected: 4 }
+        ]
+      },
+      {
+        id: "dp-3",
+        title: "Edit Distance",
+        topic: "Dynamic Programming",
+        difficulty: "Hard",
+        statement: "Given two strings word1 and word2, return the minimum number of operations (insert, delete, or replace one character) required to convert word1 into word2.",
+        examples: [
+          { input: "word1 = \"horse\", word2 = \"ros\"", output: "3" },
+          { input: "word1 = \"intention\", word2 = \"execution\"", output: "5" }
+        ],
+        constraints: ["0 <= word1.length, word2.length <= 300"],
+        hints: [
+          "Let dp[i][j] be the edit distance between word1[0..i) and word2[0..j).",
+          "If chars match, dp[i][j] = dp[i-1][j-1]; else 1 + min(insert, delete, replace)."
+        ],
+        starterCode: "function minDistance(word1, word2) {\n  // Return minimum edit distance\n  \n}",
+        testCases: [
+          { input: ["horse", "ros"], expected: 3 },
+          { input: ["intention", "execution"], expected: 5 },
+          { input: ["", "abc"], expected: 3 },
+          { input: ["same", "same"], expected: 0 },
+          { input: ["kitten", "sitting"], expected: 3 }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. CONSTANTS & CONFIGURATION
+    // =========================================================================
+    const TOPICS = [
+      "Conditionals",
+      "Arrays",
+      "Strings",
+      "Hashing",
+      "Two Pointers",
+      "Stack and Queue",
+      "Recursion",
+      "Trees",
+      "Graphs",
+      "Sorting",
+      "Binary Search",
+      "Dynamic Programming"
+    ];
+
+    function getAllTopics() {
+      const seen = new Set(TOPICS);
+      const extra = [];
+      for (const p of PROBLEMS) {
+        if (p.topic && !seen.has(p.topic)) {
+          seen.add(p.topic);
+          extra.push(p.topic);
+        }
+      }
+      return [...TOPICS, ...extra];
+    }
+
+    const POINTS_BY_DIFFICULTY = { Easy: 25, Medium: 20, Hard: 15 };
+    const STORAGE_KEY = "prep_hub_state_v1";
+    const WORKER_TIMEOUT_MS = 2000;
+
+    // Sample leaderboard data (kept clean & modular so real data can replace this later)
+    const SAMPLE_LEADERBOARD = [
+      { name: "Ananya R.", score: 540, solvedCount: 27, daysActive: 34 },
+      { name: "Karthik M.", score: 425, solvedCount: 21, daysActive: 26 },
+      { name: "Divya S.", score: 310, solvedCount: 15, daysActive: 19 },
+      { name: "Rohan V.", score: 195, solvedCount: 9, daysActive: 12 },
+      { name: "Meera K.", score: 90, solvedCount: 4, daysActive: 5 }
+    ];
+
+    // =========================================================================
+    // 3. STATE & SAFE LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    function createFreshState(userName = "") {
+      return {
+        userName,
+        solved: {},          // { [problemId]: { date: 'YYYY-MM-DD', points: number } }
+        score: 0,
+        savedCode: {},       // { [problemId]: string }
+        activityDates: {},   // { 'YYYY-MM-DD': number }
+        recentActivity: [],  // [{ id, title, difficulty, date, displayDate }]
+        lastProblem: null    // { id, title, date }
+      };
+    }
+
+    let noticeMessage = "";
+    let state = loadState();
+    let currentView = "problems"; // 'problems' | 'problem' | 'profile' | 'leaderboard'
+    let activeProblemId = null;
+    let filters = { search: "", difficulty: "All", topic: "All" };
+    let revealedHintsCount = 0;
+    let lastRunResults = null; // { status, summary, results, errorMsg, submitBanner }
+    let isRunningCode = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createFreshState("");
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          throw new Error("Invalid state root");
+        }
+        return {
+          userName: typeof parsed.userName === "string" ? parsed.userName : "",
+          solved: parsed.solved && typeof parsed.solved === "object" && !Array.isArray(parsed.solved) ? parsed.solved : {},
+          score: typeof parsed.score === "number" && Number.isFinite(parsed.score) ? parsed.score : 0,
+          savedCode: parsed.savedCode && typeof parsed.savedCode === "object" && !Array.isArray(parsed.savedCode) ? parsed.savedCode : {},
+          activityDates: parsed.activityDates && typeof parsed.activityDates === "object" && !Array.isArray(parsed.activityDates) ? parsed.activityDates : {},
+          recentActivity: Array.isArray(parsed.recentActivity) ? parsed.recentActivity : [],
+          lastProblem: parsed.lastProblem && typeof parsed.lastProblem === "object" ? parsed.lastProblem : null
+        };
+      } catch (_err) {
+        noticeMessage = "Saved progress data in localStorage was corrupted. Started with fresh progress.";
+        const fresh = createFreshState("");
+        saveState(fresh);
+        return fresh;
+      }
+    }
+
+    function saveState(nextState = state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+      } catch (_err) {
+        showNotice("Unable to save progress to localStorage (storage may be full or restricted).");
+      }
+    }
+
+    function showNotice(msg) {
+      noticeMessage = msg;
+      const bar = document.getElementById("noticeBar");
+      const text = document.getElementById("noticeText");
+      if (msg) {
+        text.textContent = msg;
+        bar.style.display = "block";
+      } else {
+        bar.style.display = "none";
+      }
+    }
+
+    // =========================================================================
+    // 4. DATE, STREAK & FORMATTING HELPERS (Local Timezone Safe)
+    // =========================================================================
+    const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    function toDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayKey() {
+      return toDateKey(new Date());
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatDisplayDate(dateKey) {
+      if (!dateKey || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return dateKey || "";
+      const [y, m, d] = dateKey.split("-").map(Number);
+      return `${d} ${MONTHS_SHORT[m - 1]} ${y}`;
+    }
+
+    function addDays(dateObj, delta) {
+      return new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate() + delta);
+    }
+
+    function computeStreaks(activityDates) {
+      const activeKeys = Object.keys(activityDates)
+        .filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k) && activityDates[k] > 0)
+        .sort();
+
+      if (activeKeys.length === 0) {
+        return { currentStreak: 0, longestStreak: 0, totalDaysActive: 0, monthDaysActive: 0 };
+      }
+
+      // Longest streak across all sorted active dates
+      let longestStreak = 1;
+      let run = 1;
+      for (let i = 1; i < activeKeys.length; i++) {
+        const prev = parseDateKey(activeKeys[i - 1]);
+        const expectedNext = toDateKey(addDays(prev, 1));
+        if (activeKeys[i] === expectedNext) {
+          run++;
+          if (run > longestStreak) longestStreak = run;
+        } else {
+          run = 1;
+        }
+      }
+
+      // Current streak: count backwards from today, or from yesterday if nothing solved yet today
+      const activeSet = new Set(activeKeys);
+      const today = new Date();
+      const todayKey = toDateKey(today);
+      const yesterdayKey = toDateKey(addDays(today, -1));
+      let cursor = null;
+      if (activeSet.has(todayKey)) cursor = today;
+      else if (activeSet.has(yesterdayKey)) cursor = addDays(today, -1);
+
+      let currentStreak = 0;
+      while (cursor && activeSet.has(toDateKey(cursor))) {
+        currentStreak++;
+        cursor = addDays(cursor, -1);
+      }
+
+      const currentMonthPrefix = todayKey.slice(0, 7); // YYYY-MM
+      const monthDaysActive = activeKeys.filter((k) => k.startsWith(currentMonthPrefix)).length;
+
+      return {
+        currentStreak,
+        longestStreak,
+        totalDaysActive: activeKeys.length,
+        monthDaysActive
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatValue(val) {
+      if (val === undefined) return "undefined";
+      try {
+        return JSON.stringify(val);
+      } catch (_e) {
+        return String(val);
+      }
+    }
+
+    function formatArgs(args) {
+      return args.map((a) => formatValue(a)).join(", ");
+    }
+
+    function extractFunctionName(starterCode) {
+      const m = starterCode.match(/function\s+([a-zA-Z_$][\w$]*)\s*\(/);
+      return m ? m[1] : null;
+    }
+
+    function getPoints(difficulty) {
+      return POINTS_BY_DIFFICULTY[difficulty] || 15;
+    }
+
+    // =========================================================================
+    // 5. DEEP EQUAL & WEB WORKER SAFE CODE RUNNER (2s Timeout)
+    // =========================================================================
+    function deepEqual(a, b) {
+      if (a === b) return true;
+      if (Number.isNaN(a) && Number.isNaN(b)) return true;
+      if (a === null || b === null || typeof a !== "object" || typeof b !== "object") {
+        return false;
+      }
+      if (Array.isArray(a) !== Array.isArray(b)) return false;
+      if (Array.isArray(a)) {
+        if (a.length !== b.length) return false;
+        for (let i = 0; i < a.length; i++) {
+          if (!deepEqual(a[i], b[i])) return false;
+        }
+        return true;
+      }
+      const keysA = Object.keys(a);
+      const keysB = Object.keys(b);
+      if (keysA.length !== keysB.length) return false;
+      for (const k of keysA) {
+        if (!Object.prototype.hasOwnProperty.call(b, k)) return false;
+        if (!deepEqual(a[k], b[k])) return false;
+      }
+      return true;
+    }
+
+    let activeWorkerCleanup = null;
+
+    function runCodeInWorker(userCode, fnName, testCases) {
+      if (activeWorkerCleanup) {
+        activeWorkerCleanup();
+        activeWorkerCleanup = null;
+      }
+      return new Promise((resolve) => {
+        const workerSource = `
+          function deepEqual(a, b) {
+            if (a === b) return true;
+            if (Number.isNaN(a) && Number.isNaN(b)) return true;
+            if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return false;
+            if (Array.isArray(a) !== Array.isArray(b)) return false;
+            if (Array.isArray(a)) {
+              if (a.length !== b.length) return false;
+              for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;
+              return true;
+            }
+            const ka = Object.keys(a), kb = Object.keys(b);
+            if (ka.length !== kb.length) return false;
+            for (const k of ka) {
+              if (!Object.prototype.hasOwnProperty.call(b, k)) return false;
+              if (!deepEqual(a[k], b[k])) return false;
+            }
+            return true;
+          }
+
+          function safeFormat(val) {
+            if (val === undefined) return "undefined";
+            if (typeof val === "function") return "[Function]";
+            if (typeof val === "symbol") return String(val);
+            try {
+              const s = JSON.stringify(val);
+              return s === undefined ? String(val) : s;
+            } catch (_e) {
+              return String(val);
+            }
+          }
+
+          function extractLine(err, offset) {
+            if (typeof err.lineNumber === "number") {
+              const adj = err.lineNumber - offset;
+              return adj > 0 ? adj : err.lineNumber;
+            }
+            const stack = String(err.stack || "");
+            const patterns = [/<anonymous>:(\\d+):\\d+/, /Function:(\\d+):\\d+/, /eval:(\\d+):\\d+/, /:(\\d+):\\d+/];
+            for (const p of patterns) {
+              const m = stack.match(p);
+              if (m) {
+                const raw = parseInt(m[1], 10);
+                const adj = raw - offset;
+                if (adj > 0) return adj;
+              }
+            }
+            return null;
+          }
+
+          self.onmessage = function(ev) {
+            const { code, fnName, testCases } = ev.data;
+            const LINE_OFFSET = 2;
+            let userFn;
+            try {
+              const factory = new Function(code + "\\n; return (typeof " + fnName + " === 'function' ? " + fnName + " : null);");
+              userFn = factory();
+            } catch (err) {
+              const line = extractLine(err, LINE_OFFSET);
+              const prefix = line ? ("Error on line " + line + ": ") : "Error: ";
+              self.postMessage({ fatalError: prefix + (err.message || String(err)) });
+              return;
+            }
+
+            if (typeof userFn !== "function") {
+              self.postMessage({ fatalError: "Function '" + fnName + "' is not defined. Keep the starter function name." });
+              return;
+            }
+
+            const results = [];
+            for (let i = 0; i < testCases.length; i++) {
+              const tc = testCases[i];
+              const clonedArgs = JSON.parse(JSON.stringify(tc.input));
+              try {
+                const actual = userFn.apply(null, clonedArgs);
+                const passed = deepEqual(actual, tc.expected);
+                results.push({ index: i, passed, actualText: safeFormat(actual), error: null });
+              } catch (err) {
+                const line = extractLine(err, LINE_OFFSET);
+                const prefix = line ? ("Error on line " + line + ": ") : "Runtime error: ";
+                results.push({ index: i, passed: false, actualText: "undefined", error: prefix + (err.message || String(err)) });
+              }
+            }
+            self.postMessage({ results });
+          };
+        `;
+
+        const blob = new Blob([workerSource], { type: "application/javascript" });
+        const blobUrl = URL.createObjectURL(blob);
+        const worker = new Worker(blobUrl);
+
+        let finished = false;
+        const cleanup = () => {
+          if (!finished) {
+            finished = true;
+            clearTimeout(timer);
+            worker.terminate();
+            URL.revokeObjectURL(blobUrl);
+            if (activeWorkerCleanup === cleanup) activeWorkerCleanup = null;
+          }
+        };
+        activeWorkerCleanup = cleanup;
+
+        const timer = setTimeout(() => {
+          cleanup();
+          resolve({
+            fatalError: "Time limit exceeded (2 seconds). Check for infinite loops or very slow recursion."
+          });
+        }, WORKER_TIMEOUT_MS);
+
+        worker.onmessage = (e) => {
+          cleanup();
+          resolve(e.data);
+        };
+
+        worker.onerror = (e) => {
+          cleanup();
+          const line = e.lineno ? `Error on line ${e.lineno}: ` : "Error: ";
+          resolve({ fatalError: line + (e.message || "Execution error") });
+        };
+
+        worker.postMessage({ code: userCode, fnName, testCases });
+      });
+    }
+
+    // =========================================================================
+    // 6. LEADERBOARD DATA PROVIDER (Ready to swap with real API later)
+    // =========================================================================
+    function getLeaderboardUsers() {
+      const solvedCount = Object.keys(state.solved).length;
+      const { totalDaysActive } = computeStreaks(state.activityDates);
+      const currentUser = {
+        name: state.userName || "You",
+        score: state.score,
+        solvedCount,
+        daysActive: totalDaysActive,
+        isCurrentUser: true
+      };
+
+      const merged = [
+        ...SAMPLE_LEADERBOARD.map((u) => ({ ...u, isCurrentUser: false })),
+        currentUser
+      ];
+
+      merged.sort((a, b) =>
+        b.score - a.score || b.solvedCount - a.solvedCount || b.daysActive - a.daysActive
+      );
+
+      return merged.map((u, idx) => ({ ...u, rank: idx + 1 }));
+    }
+
+    // =========================================================================
+    // 7. HEADER & NAVIGATION
+    // =========================================================================
+    function updateHeader() {
+      document.getElementById("navUserName").textContent = state.userName || "Student";
+      document.getElementById("navScore").textContent = `${state.score} pts`;
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        const page = btn.getAttribute("data-page");
+        const isActive = page === currentView || (currentView === "problem" && page === "problems");
+        btn.classList.toggle("active", isActive);
+      });
+    }
+
+    function navigateTo(page, problemId = null) {
+      if (activeWorkerCleanup) {
+        activeWorkerCleanup();
+        isRunningCode = false;
+      }
+      currentView = page;
+      if (page === "problem" && problemId) {
+        activeProblemId = problemId;
+        revealedHintsCount = 0;
+        lastRunResults = null;
+        const prob = PROBLEMS.find((p) => p.id === problemId);
+        if (prob) {
+          state.lastProblem = { id: prob.id, title: prob.title, date: getTodayKey() };
+          saveState();
+        }
+      }
+      updateHeader();
+      render();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    // =========================================================================
+    // 8. RENDER: PROBLEMS PAGE
+    // =========================================================================
+    function renderProblemsPage(root) {
+      const allTopics = getAllTopics();
+      const totalSolved = Object.keys(state.solved).length;
+      const topicOptions = ["All", ...allTopics]
+        .map((t) => `<option value="${escapeHtml(t)}" ${filters.topic === t ? "selected" : ""}>${t === "All" ? "All Topics" : escapeHtml(t)}</option>`)
+        .join("");
+
+      const diffOptions = ["All", "Easy", "Medium", "Hard"]
+        .map((d) => `<option value="${d}" ${filters.difficulty === d ? "selected" : ""}>${d === "All" ? "All Difficulties" : d}</option>`)
+        .join("");
+
+      const query = filters.search.trim().toLowerCase();
+      const filtered = PROBLEMS.filter((p) => {
+        if (filters.difficulty !== "All" && p.difficulty !== filters.difficulty) return false;
+        if (filters.topic !== "All" && p.topic !== filters.topic) return false;
+        if (query && !p.title.toLowerCase().includes(query) && !p.topic.toLowerCase().includes(query)) {
+          return false;
+        }
+        return true;
+      });
+
+      const sectionsHtml = allTopics.map((topic) => {
+        const allInTopic = PROBLEMS.filter((p) => p.topic === topic);
+        const visibleInTopic = filtered.filter((p) => p.topic === topic);
+        if (visibleInTopic.length === 0) return "";
+
+        const solvedInTopic = allInTopic.filter((p) => Boolean(state.solved[p.id])).length;
+        const cardsHtml = visibleInTopic
+          .map((p) => {
+            const isSolved = Boolean(state.solved[p.id]);
+            return `
+              <article class="problem-card ${isSolved ? "solved" : ""}" data-open-problem="${escapeHtml(p.id)}" tabindex="0" role="button">
+                <div class="card-top">
+                  <div class="card-title">${escapeHtml(p.title)}</div>
+                  ${isSolved ? '<span class="solved-tick" title="Solved">✓</span>' : ""}
+                </div>
+                <div class="card-meta">
+                  <span class="badge badge-${p.difficulty}">${p.difficulty}</span>
+                  <span class="points-text">${getPoints(p.difficulty)} pts</span>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        return `
+          <section class="topic-section">
+            <div class="topic-header">
+              <h2 class="topic-name">${escapeHtml(topic)}</h2>
+              <span class="topic-count">${solvedInTopic} / ${allInTopic.length} solved</span>
+            </div>
+            <div class="cards-grid">${cardsHtml}</div>
+          </section>
+        `;
+      }).join("");
+
+      root.innerHTML = `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Practice Problems</h1>
+            <p class="page-sub">${totalSolved} / ${PROBLEMS.length} solved · Easy 25 pts · Medium 20 pts · Hard 15 pts</p>
+          </div>
+        </div>
+
+        <div class="filters">
+          <input class="input" id="searchInput" type="search" placeholder="Search problems by title or topic..." value="${escapeHtml(filters.search)}" />
+          <select class="select" id="difficultyFilter" aria-label="Filter by difficulty">${diffOptions}</select>
+          <select class="select" id="topicFilter" aria-label="Filter by topic">${topicOptions}</select>
+        </div>
+
+        <div id="problemsList">
+          ${sectionsHtml || '<div class="empty-state">No problems match your filters. Try clearing your search.</div>'}
+        </div>
+      `;
+
+      const searchInput = document.getElementById("searchInput");
+      searchInput.addEventListener("input", (e) => {
+        filters.search = e.target.value;
+        const caret = searchInput.selectionStart;
+        renderProblemsPage(root);
+        const refreshed = document.getElementById("searchInput");
+        refreshed.focus();
+        refreshed.setSelectionRange(caret, caret);
+      });
+
+      document.getElementById("difficultyFilter").addEventListener("change", (e) => {
+        filters.difficulty = e.target.value;
+        renderProblemsPage(root);
+      });
+
+      document.getElementById("topicFilter").addEventListener("change", (e) => {
+        filters.topic = e.target.value;
+        renderProblemsPage(root);
+      });
+
+      root.querySelectorAll("[data-open-problem]").forEach((card) => {
+        const open = () => navigateTo("problem", card.getAttribute("data-open-problem"));
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // 9. RENDER: PROBLEM WORKSPACE PAGE
+    // =========================================================================
+    function renderProblemPage(root) {
+      const prob = PROBLEMS.find((p) => p.id === activeProblemId);
+      if (!prob) {
+        navigateTo("problems");
+        return;
+      }
+
+      const isSolved = Boolean(state.solved[prob.id]);
+      const currentCode = typeof state.savedCode[prob.id] === "string"
+        ? state.savedCode[prob.id]
+        : prob.starterCode;
+
+      const examplesHtml = prob.examples
+        .map((ex, i) => `
+          <div class="example-box">
+            <div><span>Example ${i + 1} Input:</span> ${escapeHtml(ex.input)}</div>
+            <div><span>Output:</span> ${escapeHtml(ex.output)}</div>
+          </div>
+        `)
+        .join("");
+
+      const constraintsHtml = prob.constraints
+        .map((c) => `<li>${escapeHtml(c)}</li>`)
+        .join("");
+
+      const hintsHtml = prob.hints
+        .slice(0, revealedHintsCount)
+        .map((h, i) => `<div class="hint-item"><strong>Hint ${i + 1}:</strong> ${escapeHtml(h)}</div>`)
+        .join("");
+
+      const hasMoreHints = revealedHintsCount < prob.hints.length;
+
+      // Test cases & results section
+      let bannerHtml = "";
+      let summaryText = `0 / ${prob.testCases.length} test cases passed`;
+      if (lastRunResults) {
+        if (lastRunResults.submitBanner) {
+          const b = lastRunResults.submitBanner;
+          bannerHtml = `
+            <div class="result-banner ${b.ok ? "banner-success" : "banner-error"}">
+              ${escapeHtml(b.title)}
+              ${b.detail ? `<div class="error-detail">${escapeHtml(b.detail)}</div>` : ""}
+            </div>
+          `;
+        } else if (lastRunResults.errorMsg) {
+          bannerHtml = `
+            <div class="result-banner banner-error">
+              Execution Error
+              <div class="error-detail">${escapeHtml(lastRunResults.errorMsg)}</div>
+            </div>
+          `;
+        }
+        summaryText = `${lastRunResults.passedCount} / ${prob.testCases.length} test cases passed`;
+      }
+
+      const testItemsHtml = prob.testCases
+        .map((tc, idx) => {
+          const isVisible = idx < 2;
+          const res = lastRunResults && lastRunResults.results ? lastRunResults.results[idx] : null;
+          const cls = res ? (res.passed ? "pass" : "fail") : "";
+          const statusHtml = res
+            ? (res.passed ? '<span class="status-pass">PASS</span>' : '<span class="status-fail">FAIL</span>')
+            : '<span class="status-pending">NOT RUN</span>';
+
+          if (!isVisible) {
+            return `
+              <div class="test-item ${cls}">
+                <div class="test-head" style="margin-bottom:0;">
+                  <span>Hidden Test #${idx + 1}</span>
+                  ${statusHtml}
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="test-item ${cls}">
+              <div class="test-head">
+                <span>Sample Test #${idx + 1}</span>
+                ${statusHtml}
+              </div>
+              <div class="test-kv">
+                <div><span>Input:</span> ${escapeHtml(formatArgs(tc.input))}</div>
+                <div><span>Expected:</span> ${escapeHtml(formatValue(tc.expected))}</div>
+                ${res ? `<div><span>Your Output:</span> ${escapeHtml(res.error ? res.error : res.actualText)}</div>` : ""}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      root.innerHTML = `
+        <div class="workspace-topbar">
+          <button class="btn" id="backBtn">← All Problems</button>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span style="color:var(--muted);font-size:0.86rem;">${escapeHtml(prob.topic)}</span>
+            <span class="badge badge-${prob.difficulty}">${prob.difficulty}</span>
+            <span class="points-text">${getPoints(prob.difficulty)} pts</span>
+            ${isSolved ? '<span class="solved-tick" title="Solved">✓</span>' : ""}
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="panel">
+            <h1 class="page-title" style="font-size:1.35rem;">${escapeHtml(prob.title)}</h1>
+            <div class="statement-body">${escapeHtml(prob.statement)}</div>
+
+            <div class="section-label">Examples</div>
+            ${examplesHtml}
+
+            <div class="section-label">Constraints</div>
+            <ul class="constraints-list">${constraintsHtml}</ul>
+
+            <div class="section-label">Hints (${revealedHintsCount} / ${prob.hints.length})</div>
+            ${hintsHtml}
+            ${hasMoreHints ? `<button class="btn" id="revealHintBtn" style="margin-top:4px;">Reveal Hint ${revealedHintsCount + 1}</button>` : ""}
+          </section>
+
+          <section class="panel">
+            <div class="editor-header">
+              <strong style="font-size:0.9rem;">JavaScript Solution</strong>
+              <div class="editor-actions">
+                <button class="btn" id="resetCodeBtn" ${isRunningCode ? "disabled" : ""}>Reset Code</button>
+                <button class="btn" id="runBtn" ${isRunningCode ? "disabled" : ""}>${isRunningCode ? "Running..." : "Run"}</button>
+                <button class="btn btn-primary" id="submitBtn" ${isRunningCode ? "disabled" : ""}>Submit</button>
+              </div>
+            </div>
+
+            <textarea class="code-textarea" id="codeEditor" spellcheck="false" aria-label="Code editor"></textarea>
+
+            ${bannerHtml}
+
+            <div class="summary-row">
+              <span>Test Cases</span>
+              <span style="font-family:var(--mono);color:var(--accent);">${summaryText}</span>
+            </div>
+            <div class="test-list">${testItemsHtml}</div>
+          </section>
+        </div>
+      `;
+
+      const editor = document.getElementById("codeEditor");
+      editor.value = currentCode;
+
+      editor.addEventListener("input", () => {
+        state.savedCode[prob.id] = editor.value;
+        saveState();
+      });
+
+      // Tab inserts 2 spaces at cursor position
+      editor.addEventListener("keydown", (e) => {
+        if (e.key === "Tab") {
+          e.preventDefault();
+          const start = editor.selectionStart;
+          const end = editor.selectionEnd;
+          editor.value = editor.value.slice(0, start) + "  " + editor.value.slice(end);
+          editor.selectionStart = editor.selectionEnd = start + 2;
+          state.savedCode[prob.id] = editor.value;
+          saveState();
+        }
+      });
+
+      document.getElementById("backBtn").addEventListener("click", () => navigateTo("problems"));
+
+      const hintBtn = document.getElementById("revealHintBtn");
+      if (hintBtn) {
+        hintBtn.addEventListener("click", () => {
+          revealedHintsCount = Math.min(prob.hints.length, revealedHintsCount + 1);
+          renderProblemPage(root);
+        });
+      }
+
+      document.getElementById("resetCodeBtn").addEventListener("click", () => {
+        state.savedCode[prob.id] = prob.starterCode;
+        saveState();
+        lastRunResults = null;
+        renderProblemPage(root);
+      });
+
+      document.getElementById("runBtn").addEventListener("click", () => executeSolution(prob, false));
+      document.getElementById("submitBtn").addEventListener("click", () => executeSolution(prob, true));
+    }
+
+    async function executeSolution(prob, isSubmit) {
+      if (isRunningCode) return;
+      const editor = document.getElementById("codeEditor");
+      const code = editor ? editor.value : (state.savedCode[prob.id] ?? prob.starterCode);
+      state.savedCode[prob.id] = code;
+      state.lastProblem = { id: prob.id, title: prob.title, date: getTodayKey() };
+      saveState();
+
+      const fnName = extractFunctionName(prob.starterCode);
+      isRunningCode = true;
+      renderProblemPage(document.getElementById("appRoot"));
+
+      const outcome = await runCodeInWorker(code, fnName, prob.testCases);
+      isRunningCode = false;
+
+      if (currentView !== "problem" || activeProblemId !== prob.id) {
+        return;
+      }
+
+      if (outcome.fatalError) {
+        lastRunResults = {
+          passedCount: 0,
+          results: null,
+          errorMsg: outcome.fatalError,
+          submitBanner: isSubmit
+            ? { ok: false, title: `Wrong answer: 0 / ${prob.testCases.length} tests passed`, detail: outcome.fatalError }
+            : null
+        };
+        renderProblemPage(document.getElementById("appRoot"));
+        return;
+      }
+
+      const results = outcome.results || [];
+      const passedCount = results.filter((r) => r.passed).length;
+      const firstErr = results.find((r) => r.error)?.error || "";
+      let submitBanner = null;
+
+      if (isSubmit) {
+        if (passedCount === prob.testCases.length) {
+          const today = getTodayKey();
+          const alreadySolved = Boolean(state.solved[prob.id]);
+          const pts = getPoints(prob.difficulty);
+
+          if (!alreadySolved) {
+            state.solved[prob.id] = { date: today, points: pts };
+            state.score += pts;
+            state.activityDates[today] = (state.activityDates[today] || 0) + 1;
+            state.recentActivity.unshift({
+              id: prob.id,
+              title: prob.title,
+              difficulty: prob.difficulty,
+              date: today,
+              displayDate: formatDisplayDate(today)
+            });
+            state.recentActivity = state.recentActivity.slice(0, 30);
+            saveState();
+            updateHeader();
+            submitBanner = {
+              ok: true,
+              title: `Accepted / Done! All ${prob.testCases.length} / ${prob.testCases.length} tests passed (+${pts} pts)`,
+              detail: ""
+            };
+          } else {
+            saveState();
+            submitBanner = {
+              ok: true,
+              title: `Accepted / Done! All ${prob.testCases.length} / ${prob.testCases.length} tests passed`,
+              detail: "Already solved previously — points are only awarded once."
+            };
+          }
+        } else {
+          submitBanner = {
+            ok: false,
+            title: `Wrong answer: ${passedCount} / ${prob.testCases.length} tests passed`,
+            detail: firstErr || "Check your logic against all visible and hidden test cases."
+          };
+        }
+      } else if (firstErr) {
+        lastRunResults = { passedCount, results, errorMsg: firstErr, submitBanner: null };
+        renderProblemPage(document.getElementById("appRoot"));
+        return;
+      }
+
+      lastRunResults = { passedCount, results, errorMsg: "", submitBanner };
+      renderProblemPage(document.getElementById("appRoot"));
+    }
+
+    // =========================================================================
+    // 10. RENDER: PROFILE PAGE (Donut, Streaks, 12-Month Heatmap, Topic Bars)
+    // =========================================================================
+    function buildDonutSvg(easySolved, medSolved, hardSolved, totalProblems) {
+      const r = 62;
+      const cx = 78;
+      const cy = 78;
+      const circ = 2 * Math.PI * r;
+      const safeTotal = Math.max(1, totalProblems);
+
+      const easyLen = (easySolved / safeTotal) * circ;
+      const medLen = (medSolved / safeTotal) * circ;
+      const hardLen = (hardSolved / safeTotal) * circ;
+
+      return `
+        <svg width="156" height="156" viewBox="0 0 156 156" aria-label="Solved problems donut chart">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1e293b" stroke-width="14" />
+          <g transform="rotate(-90 ${cx} ${cy})">
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#22c55e" stroke-width="14"
+              stroke-dasharray="${easyLen} ${circ}" stroke-dashoffset="0" />
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f59e0b" stroke-width="14"
+              stroke-dasharray="${medLen} ${circ}" stroke-dashoffset="${-easyLen}" />
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ef4444" stroke-width="14"
+              stroke-dasharray="${hardLen} ${circ}" stroke-dashoffset="${-(easyLen + medLen)}" />
+          </g>
+        </svg>
+      `;
+    }
+
+    function buildHeatmapHtml(activityDates) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const start = addDays(today, -364);
+      const startDow = start.getDay(); // 0=Sun .. 6=Sat
+
+      const cells = [];
+      for (let pad = 0; pad < startDow; pad++) {
+        cells.push({ empty: true });
+      }
+      for (let i = 0; i < 365; i++) {
+        const d = addDays(start, i);
+        const key = toDateKey(d);
+        const count = activityDates[key] || 0;
+        cells.push({ empty: false, key, date: d, count });
+      }
+
+      const totalWeeks = Math.ceil(cells.length / 7);
+      const monthLabels = [];
+      let lastMonth = -1;
+      let lastLabelCol = -99;
+      for (let w = 0; w < totalWeeks; w++) {
+        const firstReal = cells.slice(w * 7, w * 7 + 7).find((c) => !c.empty);
+        if (firstReal) {
+          const m = firstReal.date.getMonth();
+          if (m !== lastMonth && w - lastLabelCol >= 3) {
+            monthLabels.push(MONTHS_SHORT[m]);
+            lastMonth = m;
+            lastLabelCol = w;
+          } else {
+            monthLabels.push("");
+          }
+        } else {
+          monthLabels.push("");
+        }
+      }
+
+      // Active days per month for the last 12 calendar months
+      const monthlyChips = [];
+      for (let offset = 11; offset >= 0; offset--) {
+        const dt = new Date(today.getFullYear(), today.getMonth() - offset, 1);
+        const ym = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+        const activeCount = Object.keys(activityDates).filter(
+          (k) => k.startsWith(ym) && activityDates[k] > 0
+        ).length;
+        monthlyChips.push(
+          `<span class="month-chip ${activeCount > 0 ? "has-activity" : ""}">${MONTHS_SHORT[dt.getMonth()]}: ${activeCount}d</span>`
+        );
+      }
+
+      const monthsHtml = monthLabels.map((lbl) => `<span>${lbl}</span>`).join("");
+      const cellsHtml = cells
+        .map((c) => {
+          if (c.empty) return '<div class="heat-cell empty"></div>';
+          let lvl = "";
+          if (c.count >= 4) lvl = "l4";
+          else if (c.count === 3) lvl = "l3";
+          else if (c.count === 2) lvl = "l2";
+          else if (c.count === 1) lvl = "l1";
+          const label = `${formatDisplayDate(c.key)}: ${c.count} problem${c.count === 1 ? "" : "s"} solved`;
+          return `<div class="heat-cell ${lvl}" data-heat-tip="${escapeHtml(label)}"></div>`;
+        })
+        .join("");
+
+      return `
+        <div class="heatmap-scroll">
+          <div class="heatmap-months">${monthsHtml}</div>
+          <div class="heatmap-body">
+            <div class="heatmap-days">
+              <span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span>
+            </div>
+            <div class="heatmap-grid">${cellsHtml}</div>
+          </div>
+        </div>
+        <div class="heatmap-legend">
+          <span>Last 12 months activity</span>
+          <span class="legend-squares">
+            Less
+            <span class="heat-cell" style="cursor:default;"></span>
+            <span class="heat-cell l1" style="cursor:default;"></span>
+            <span class="heat-cell l2" style="cursor:default;"></span>
+            <span class="heat-cell l3" style="cursor:default;"></span>
+            <span class="heat-cell l4" style="cursor:default;"></span>
+            More
+          </span>
+        </div>
+        <div class="monthly-strip" aria-label="Days active per month">${monthlyChips.join("")}</div>
+      `;
+    }
+
+    function renderProfilePage(root) {
+      const counts = { Easy: { s: 0, t: 0 }, Medium: { s: 0, t: 0 }, Hard: { s: 0, t: 0 } };
+      for (const p of PROBLEMS) {
+        counts[p.difficulty].t++;
+        if (state.solved[p.id]) counts[p.difficulty].s++;
+      }
+      const totalSolved = counts.Easy.s + counts.Medium.s + counts.Hard.s;
+      const streakStats = computeStreaks(state.activityDates);
+
+      const topicBarsHtml = getAllTopics().map((topic) => {
+        const list = PROBLEMS.filter((p) => p.topic === topic);
+        const solved = list.filter((p) => Boolean(state.solved[p.id])).length;
+        const pct = list.length ? Math.round((solved / list.length) * 100) : 0;
+        return `
+          <div class="topic-bar-item">
+            <div class="topic-bar-head">
+              <span>${escapeHtml(topic)}</span>
+              <span>${solved} / ${list.length}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const recentHtml = state.recentActivity.length
+        ? `<ul class="activity-list">${state.recentActivity
+            .slice(0, 12)
+            .map(
+              (a) => `
+                <li class="activity-item">
+                  <span>Solved <strong>${escapeHtml(a.title)}</strong> <span class="badge badge-${a.difficulty}">${a.difficulty}</span></span>
+                  <span class="activity-date">${escapeHtml(a.displayDate || formatDisplayDate(a.date))}</span>
+                </li>
+              `
+            )
+            .join("")}</ul>`
+        : '<p style="color:var(--muted);font-size:0.88rem;">No solved problems yet. Pick a problem and pass all 5 test cases to log activity.</p>';
+
+      const lastWorkedHtml = state.lastProblem
+        ? `
+          <div class="continue-bar">
+            <div style="font-size:0.9rem;">
+              Last worked on: <strong>${escapeHtml(state.lastProblem.title)}</strong> on <span style="font-family:var(--mono);color:var(--muted);">${escapeHtml(formatDisplayDate(state.lastProblem.date))}</span>
+            </div>
+            <button class="btn btn-primary" id="continueLastBtn">Continue</button>
+          </div>
+        `
+        : "";
+
+      root.innerHTML = `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">${escapeHtml(state.userName || "Student")}'s Profile</h1>
+            <p class="page-sub">Local coding practice stats, streaks, and 12-month heatmap</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn" id="editNameBtn">Edit Name</button>
+            <button class="btn btn-danger" id="openResetBtn">Reset Progress</button>
+          </div>
+        </div>
+
+        ${lastWorkedHtml}
+
+        <div class="profile-top-grid">
+          <section class="panel">
+            <h2 style="font-size:1rem;margin-bottom:14px;">Solved Progress</h2>
+            <div class="donut-wrap">
+              <div class="donut-box">
+                ${buildDonutSvg(counts.Easy.s, counts.Medium.s, counts.Hard.s, PROBLEMS.length)}
+                <div class="donut-center">
+                  <div class="donut-num">${totalSolved}/${PROBLEMS.length}</div>
+                  <div class="donut-label">Solved</div>
+                </div>
+              </div>
+              <div class="diff-breakdown">
+                <div class="diff-row">
+                  <span style="color:#4ade80;font-weight:600;">Easy</span>
+                  <strong>${counts.Easy.s} / ${counts.Easy.t}</strong>
+                </div>
+                <div class="diff-row">
+                  <span style="color:#fbbf24;font-weight:600;">Medium</span>
+                  <strong>${counts.Medium.s} / ${counts.Medium.t}</strong>
+                </div>
+                <div class="diff-row">
+                  <span style="color:#f87171;font-weight:600;">Hard</span>
+                  <strong>${counts.Hard.s} / ${counts.Hard.t}</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2 style="font-size:1rem;margin-bottom:14px;">Score & Streaks</h2>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-label">Total Score</div>
+                <div class="stat-value" style="color:var(--accent);">${state.score}</div>
+                <div class="stat-sub">Points earned</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Current Streak</div>
+                <div class="stat-value">${streakStats.currentStreak}d</div>
+                <div class="stat-sub">Longest: ${streakStats.longestStreak} days</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Days Active (Total)</div>
+                <div class="stat-value">${streakStats.totalDaysActive}</div>
+                <div class="stat-sub">Unique active days</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Days Active (This Month)</div>
+                <div class="stat-value">${streakStats.monthDaysActive}</div>
+                <div class="stat-sub">${MONTHS_SHORT[new Date().getMonth()]} ${new Date().getFullYear()}</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel heatmap-panel">
+          <h2 style="font-size:1rem;margin-bottom:14px;">Submission Calendar</h2>
+          ${buildHeatmapHtml(state.activityDates)}
+        </section>
+
+        <div class="profile-bottom-grid">
+          <section class="panel">
+            <h2 style="font-size:1rem;margin-bottom:14px;">Topic Progress</h2>
+            ${topicBarsHtml}
+          </section>
+          <section class="panel">
+            <h2 style="font-size:1rem;margin-bottom:14px;">Recent Activity</h2>
+            ${recentHtml}
+          </section>
+        </div>
+      `;
+
+      const contBtn = document.getElementById("continueLastBtn");
+      if (contBtn && state.lastProblem) {
+        contBtn.addEventListener("click", () => navigateTo("problem", state.lastProblem.id));
+      }
+
+      document.getElementById("editNameBtn").addEventListener("click", () => {
+        openNameModal(state.userName);
+      });
+
+      document.getElementById("openResetBtn").addEventListener("click", () => {
+        document.getElementById("resetModal").classList.add("open");
+      });
+
+      // Heatmap hover tooltip
+      const tooltip = document.getElementById("heatTooltip");
+      root.querySelectorAll("[data-heat-tip]").forEach((cell) => {
+        cell.addEventListener("mouseenter", (e) => {
+          tooltip.textContent = cell.getAttribute("data-heat-tip");
+          tooltip.style.display = "block";
+          positionTooltip(e, tooltip);
+        });
+        cell.addEventListener("mousemove", (e) => positionTooltip(e, tooltip));
+        cell.addEventListener("mouseleave", () => {
+          tooltip.style.display = "none";
+        });
+      });
+    }
+
+    function positionTooltip(e, tooltip) {
+      const pad = 12;
+      const x = Math.min(window.innerWidth - tooltip.offsetWidth - pad, e.clientX + pad);
+      const y = Math.max(pad, e.clientY - tooltip.offsetHeight - pad);
+      tooltip.style.left = `${Math.max(pad, x)}px`;
+      tooltip.style.top = `${y}px`;
+    }
+
+    // =========================================================================
+    // 11. RENDER: LEADERBOARD PAGE
+    // =========================================================================
+    function renderLeaderboardPage(root) {
+      const rows = getLeaderboardUsers()
+        .map(
+          (u) => `
+            <tr class="${u.isCurrentUser ? "current-user" : ""}">
+              <td class="num">#${u.rank}</td>
+              <td>${escapeHtml(u.name)}${u.isCurrentUser ? " (You)" : ""}</td>
+              <td class="num">${u.score}</td>
+              <td class="num">${u.solvedCount}</td>
+              <td class="num">${u.daysActive}</td>
+            </tr>
+          `
+        )
+        .join("");
+
+      root.innerHTML = `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Leaderboard</h1>
+            <p class="page-sub">Ranked by score, solved count, and days active (5 sample peers + your live local progress)</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="num" style="width:80px;">Rank</th>
+                <th>Name</th>
+                <th class="num">Score</th>
+                <th class="num">Solved</th>
+                <th class="num">Days Active</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 12. MODALS & BOOTSTRAP
+    // =========================================================================
+    function openNameModal(prefill = "") {
+      const modal = document.getElementById("nameModal");
+      const input = document.getElementById("nameInput");
+      const cancelBtn = document.getElementById("cancelNameBtn");
+      cancelBtn.style.display = state.userName ? "inline-flex" : "none";
+      input.value = prefill;
+      modal.classList.add("open");
+      setTimeout(() => input.focus(), 30);
+    }
+
+    function render() {
+      const root = document.getElementById("appRoot");
+      if (currentView === "problems") renderProblemsPage(root);
+      else if (currentView === "problem") renderProblemPage(root);
+      else if (currentView === "profile") renderProfilePage(root);
+      else if (currentView === "leaderboard") renderLeaderboardPage(root);
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => navigateTo(btn.getAttribute("data-page")));
+    });
+
+    document.getElementById("brandHome").addEventListener("click", () => navigateTo("problems"));
+    document.getElementById("brandHome").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        navigateTo("problems");
+      }
+    });
+
+    document.getElementById("noticeClose").addEventListener("click", () => showNotice(""));
+
+    document.getElementById("cancelNameBtn").addEventListener("click", () => {
+      if (state.userName) document.getElementById("nameModal").classList.remove("open");
+    });
+
+    document.getElementById("nameForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("nameInput").value.trim();
+      if (!val) return;
+      state.userName = val.slice(0, 40);
+      saveState();
+      document.getElementById("nameModal").classList.remove("open");
+      updateHeader();
+      render();
+    });
+
+    document.getElementById("cancelResetBtn").addEventListener("click", () => {
+      document.getElementById("resetModal").classList.remove("open");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("resetModal").classList.remove("open");
+        if (state.userName) document.getElementById("nameModal").classList.remove("open");
+      }
+    });
+
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      const keptName = state.userName;
+      state = createFreshState(keptName);
+      saveState();
+      lastRunResults = null;
+      document.getElementById("resetModal").classList.remove("open");
+      updateHeader();
+      render();
+      showNotice("All progress has been reset.");
+    });
+
+    // Initial boot
+    if (noticeMessage) showNotice(noticeMessage);
+    updateHeader();
+    render();
+    if (!state.userName) openNameModal("");
+  </script>
+</body>
+</html>

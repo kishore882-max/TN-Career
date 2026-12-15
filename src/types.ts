@@ -2,8 +2,10 @@ export type GenderOption = 'Male' | 'Female' | 'Other';
 export type EducationStatus = 'College Student' | 'Graduate' | 'Job Seeker' | 'Startup Founder';
 
 export type OpportunityCategory =
-  | 'Startup Job'
-  | 'Company Referral'
+  | 'Product Company / MNC'
+  | 'Company Careers'
+  | 'Govt Startup Portal'
+  | 'Govt Skill Portal'
   | 'TN Exam'
   | 'TN Scholarship'
   | 'PwD Opportunity';
@@ -33,15 +35,22 @@ export interface Opportunity {
   required_skills: string[];
   gender_tag: GenderTag;
   pwd_eligible: boolean;
+  pwd_only: boolean;
+  eligible_stages: EducationStatus[];
+  is_job_opening: boolean;
   pwd_benefit_note: string;
   direct_link: string;
+  link_label: string;
+  fallback_link: string;
+  portal_note: string;
   source_name: string;
   last_date: string;
   created_at: string;
-  match_score?: number;
+  eligible_for_profile?: boolean;
+  eligibility_reason?: string;
+  match_score?: number | null;
   matched_skills?: string[];
   missing_skills?: string[];
-  inclusive_recommended?: boolean;
 }
 
 export interface CommunityPost {
@@ -53,6 +62,7 @@ export interface CommunityPost {
   post_type: 'Build Update' | 'Referral Open' | 'Prep Note' | 'Startup Launch';
   content: string;
   project_link: string;
+  link_label: string;
   likes: number;
   created_at: string;
 }
@@ -139,6 +149,13 @@ export interface ChatMessage {
   modelUsed?: string;
   thinkingMode?: boolean;
   timestamp: string;
+}
+
+export interface LinkHealthResult {
+  reachable: boolean;
+  status?: number;
+  note: string;
+  fallbackLink?: string;
 }
 
 export interface IntegrationStatus {

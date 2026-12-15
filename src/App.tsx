@@ -24,6 +24,20 @@ const NAV_ITEMS: Array<{ id: ActiveTab; label: string }> = [
   { id: 'profile', label: 'Profile' },
 ];
 
+async function parseJsonSafely<T>(res: Response): Promise<T> {
+  const raw = await res.text();
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    if (res.status === 504 || res.status === 502 || res.status === 503) {
+      throw new Error(
+        'The server took too long to respond. Please click "Retry with Fast Chat" below.',
+      );
+    }
+    throw new Error(`Unexpected server response (HTTP ${res.status}). Please try again.`);
+  }
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('feed');
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -167,11 +181,11 @@ export default function App() {
             languagePreference,
           }),
         });
-        const data = (await res.json()) as {
+        const data = await parseJsonSafely<{
           text?: string;
           modelUsed?: string;
           error?: string;
-        };
+        }>(res);
         if (!res.ok || !data.text) {
           throw new Error(data.error || 'AI Career Mentor could not respond.');
         }
@@ -200,6 +214,49 @@ export default function App() {
       setDrawerOpen(true);
     }
     void sendChatMessage(prompt, deepThinking);
+  }
+
+  function handleRetryFastChat() {
+    const lastUser = [...chatMessages].reverse().find((m) => m.role === 'user');
+    setThinkingMode(false);
+    setChatError('');
+    if (!lastUser) return;
+    const historyToRetry = chatMessages.map((m) => ({ role: m.role, text: m.text }));
+    setChatLoading(true);
+    void fetch('/api/agent/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages: historyToRetry,
+        thinkingMode: false,
+        languagePreference,
+      }),
+    })
+      .then(async (res) => {
+        const data = await parseJsonSafely<{
+          text?: string;
+          modelUsed?: string;
+          error?: string;
+        }>(res);
+        if (!res.ok || !data.text) {
+          throw new Error(data.error || 'AI Career Mentor could not respond.');
+        }
+        setChatMessages((prev) => [
+          ...prev,
+          {
+            id: `m-${Date.now()}`,
+            role: 'model',
+            text: data.text!,
+            modelUsed: data.modelUsed,
+            thinkingMode: false,
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          },
+        ]);
+      })
+      .catch((err) => {
+        setChatError(err instanceof Error ? err.message : 'Unable to reach Gemini AI Mentor.');
+      })
+      .finally(() => setChatLoading(false));
   }
 
   return (
@@ -338,6 +395,7 @@ export default function App() {
             <PrepHubView
               aptitudeModules={aptitudeModules}
               dsaProblems={dsaProblems}
+              defaultUserName={profile.name}
               onAskMentor={handleAskMentorFromContext}
             />
           )}
@@ -353,6 +411,7 @@ export default function App() {
               loading={chatLoading}
               error={chatError}
               onSendMessage={(text) => sendChatMessage(text)}
+              onRetryFastChat={handleRetryFastChat}
               onClearChat={() => {
                 setChatMessages([]);
                 setChatError('');
@@ -384,6 +443,7 @@ export default function App() {
                   loading={chatLoading}
                   error={chatError}
                   onSendMessage={(text) => sendChatMessage(text)}
+                  onRetryFastChat={handleRetryFastChat}
                   onClearChat={() => {
                     setChatMessages([]);
                     setChatError('');

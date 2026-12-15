@@ -83,7 +83,13 @@ export function TnPortalView({
           rawDescription,
         }),
       });
-      const data = (await res.json()) as { opportunity?: Opportunity; error?: string };
+      const rawText = await res.text();
+      let data: { opportunity?: Opportunity; error?: string } = {};
+      try {
+        data = JSON.parse(rawText) as { opportunity?: Opportunity; error?: string };
+      } catch {
+        throw new Error(`Unexpected server response (HTTP ${res.status}). Please retry.`);
+      }
       if (!res.ok || !data.opportunity) {
         throw new Error(data.error || 'Could not summarize notification.');
       }

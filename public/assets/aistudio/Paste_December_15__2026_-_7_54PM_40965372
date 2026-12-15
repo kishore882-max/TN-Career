@@ -1,0 +1,1678 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prehubs — Light Glassmorphism Coding Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0284C7',
+        'on-primary': '#131313',
+        'primary-container': '#E0F2FE',
+        'on-primary-container': '#075985',
+        'secondary': '#4F46E5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0E7FF',
+        'on-secondary-container': '#3730A3',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#F8FAFC',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#EFF6FF',
+        'surface-container-highest': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#E11D48',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFE4E6',
+        'on-error-container': '#9F1239',
+        'inverse-surface': '#0F172A',
+        'inverse-on-surface': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'code': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'code-md': ['13px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'code-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-accepted {
+      animation: fadeSlideIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    /* Light Glassmorphism Canvas & Frosted Panels */
+    .light-canvas {
+      background-color: #F8FAFC;
+      background-image:
+        radial-gradient(at 12% 8%, rgba(2, 132, 199, 0.08) 0px, transparent 48%),
+        radial-gradient(at 88% 12%, rgba(79, 70, 229, 0.07) 0px, transparent 46%),
+        radial-gradient(at 50% 92%, rgba(14, 165, 233, 0.06) 0px, transparent 50%);
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(2, 132, 199, 0.14);
+      box-shadow: 0 4px 24px -10px rgba(15, 23, 42, 0.08);
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(2, 132, 199, 0.16);
+      box-shadow: 0 12px 36px -14px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .glass-control {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.38);
+      transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    }
+    .glass-control:hover,
+    .glass-control:focus-within {
+      border-color: rgba(2, 132, 199, 0.55);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.12), 0 6px 16px -6px rgba(2, 132, 199, 0.22);
+    }
+    .glass-popover {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(2, 132, 199, 0.24);
+      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.18), 0 0 20px -8px rgba(2, 132, 199, 0.20);
+    }
+    .glass-row:hover {
+      background: rgba(224, 242, 254, 0.45);
+    }
+    @keyframes modalEnter {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal-in {
+      animation: modalEnter 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .tactile-press {
+      transition: transform 120ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    }
+    .tactile-press:active {
+      transform: scale(0.97);
+    }
+    /* Custom subtle light scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="light-canvas bg-surface text-on-surface font-body min-h-[1024px] flex flex-col selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation Shell -->
+  <header class="sticky top-0 z-30 glass-header">
+    <div class="max-w-[1440px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <!-- Brand Logo (clickable to return to All Problems) -->
+      <button id="brand-home-btn" type="button" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-gutter-xs py-gutter-xs">
+        <span class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+          <i data-lucide="terminal" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <div class="flex flex-col items-start">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change">Prehubs</span>
+        </div>
+      </button>
+
+      <!-- Main Navigation Tabs -->
+      <nav aria-label="Primary Navigation" class="flex items-center gap-gutter-xs overflow-x-auto">
+        <button data-nav="all" type="button" class="nav-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-label-lg font-label transition-colors duration-state-change whitespace-nowrap">
+          <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+          <span>All Problems</span>
+          <span class="font-code text-code-sm px-gutter-xs rounded-full bg-surface-container-highest text-on-primary-container tabular-nums">800</span>
+        </button>
+
+        <button data-nav="beginner" type="button" class="nav-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-label-lg font-label transition-colors duration-state-change whitespace-nowrap">
+          <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Beginner</span>
+          <span class="font-code text-code-sm px-gutter-xs rounded-full bg-surface-container-highest text-on-surface-variant tabular-nums">60</span>
+        </button>
+
+        <button data-nav="dsa" type="button" class="nav-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-label-lg font-label transition-colors duration-state-change whitespace-nowrap">
+          <i data-lucide="cpu" class="w-4 h-4" aria-hidden="true"></i>
+          <span>DSA Concepts</span>
+          <span class="font-code text-code-sm px-gutter-xs rounded-full bg-surface-container-highest text-on-surface-variant tabular-nums">740</span>
+        </button>
+
+        <button data-nav="workspace" type="button" class="nav-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-label-lg font-label transition-colors duration-state-change whitespace-nowrap">
+          <i data-lucide="code-2" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Code Workspace</span>
+        </button>
+
+        <button data-nav="profile" type="button" class="nav-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-label-lg font-label transition-colors duration-state-change whitespace-nowrap">
+          <i data-lucide="activity" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Profile &amp; Monitor</span>
+        </button>
+      </nav>
+
+      <!-- Live Global Progress Pill -->
+      <div class="hidden xl:flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+          <i data-lucide="flame" class="w-4 h-4 text-warning" aria-hidden="true"></i>
+          <span id="header-streak" class="font-label text-label-sm text-on-surface tabular-nums">12d Streak</span>
+        </div>
+        <button id="header-profile-pill" type="button" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant hover:border-primary transition-colors duration-state-change">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span id="header-solved-count" class="font-code text-code-sm text-on-surface tabular-nums">0 / 800 Solved</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 w-full">
+
+    <!-- ==================== VIEW 1: ALL PROBLEMS (800) ==================== -->
+    <section id="view-all" class="max-w-[1440px] mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Top Summary Bar -->
+      <div class="glass-panel rounded-lg p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-0.5 rounded-full bg-primary-container border border-outline-variant">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-on-primary-container" aria-hidden="true"></i>
+            <span class="font-label text-label-sm text-on-primary-container">Prehubs Curriculum • 800 Challenges</span>
+          </div>
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface">All Problems Catalog</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+            Unified 800-problem curriculum combining 60 Beginner fundamentals and 740 DSA algorithmic challenges.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm shrink-0">
+          <div class="glass-control px-gutter-md py-gutter-sm rounded-md flex flex-col gap-0.5 min-w-[96px]">
+            <span class="font-label text-label-sm text-on-surface-variant">Total</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">800</span>
+          </div>
+          <div class="glass-control px-gutter-md py-gutter-sm rounded-md flex flex-col gap-0.5 min-w-[96px]">
+            <span class="font-label text-label-sm text-on-success-container">Solved</span>
+            <span id="all-solved-badge" class="font-headline text-headline-md text-on-success-container tabular-nums">0</span>
+          </div>
+          <div class="glass-control px-gutter-md py-gutter-sm rounded-md flex flex-col gap-0.5 min-w-[96px]">
+            <span class="font-label text-label-sm text-on-warning-container">Attempted</span>
+            <span id="all-attempted-badge" class="font-headline text-headline-md text-on-warning-container tabular-nums">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="glass-panel rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+          <!-- Search -->
+          <div class="md:col-span-7 relative">
+            <i data-lucide="search" class="w-4 h-4 text-primary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <input id="all-search-input" type="text" placeholder="Search by problem ID (e.g. 1, 61) or title..." class="glass-control bg-surface-container-lowest border border-outline-variant w-full pl-10 pr-16 py-gutter-sm rounded-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-0">
+            <span class="hidden sm:inline-flex items-center px-gutter-xs py-0.5 rounded bg-surface-container-high border border-outline-variant font-code text-code-sm text-on-surface-variant absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">⌘K</span>
+          </div>
+
+          <!-- Dedicated Difficulty Filter Button + Popover -->
+          <div class="md:col-span-2 relative flex items-center justify-start md:justify-end">
+            <button id="all-diff-trigger" type="button" aria-haspopup="true" aria-expanded="false" class="glass-control tactile-press bg-surface-container-lowest inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-label-lg text-on-surface hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-on-primary-container" aria-hidden="true"></i>
+              <span id="all-diff-trigger-label">Filter</span>
+            </button>
+
+            <div id="all-diff-popover" hidden role="menu" aria-label="Difficulty filter options" class="glass-popover animate-modal-in absolute right-0 top-full mt-gutter-xs w-48 rounded-md p-gutter-xs z-20 flex flex-col gap-gutter-xs">
+              <button data-diff="All" type="button" role="menuitem" class="all-diff-btn w-full text-left px-gutter-sm py-gutter-xs rounded text-label-sm font-label bg-primary text-on-primary transition-colors duration-state-change">All Difficulties</button>
+              <button data-diff="Easy" type="button" role="menuitem" class="all-diff-btn w-full text-left px-gutter-sm py-gutter-xs rounded text-label-sm font-label text-on-success-container hover:bg-surface-container-highest transition-colors duration-state-change">Easy</button>
+              <button data-diff="Medium" type="button" role="menuitem" class="all-diff-btn w-full text-left px-gutter-sm py-gutter-xs rounded text-label-sm font-label text-on-warning-container hover:bg-surface-container-highest transition-colors duration-state-change">Medium</button>
+              <button data-diff="Hard" type="button" role="menuitem" class="all-diff-btn w-full text-left px-gutter-sm py-gutter-xs rounded text-label-sm font-label text-on-error-container hover:bg-surface-container-highest transition-colors duration-state-change">Hard</button>
+            </div>
+          </div>
+
+          <!-- Status Filter -->
+          <div class="md:col-span-3 flex items-center justify-start md:justify-end gap-gutter-sm">
+            <label for="all-status-select" class="font-label text-label-sm text-on-surface-variant">Status:</label>
+            <select id="all-status-select" class="glass-control bg-surface-container-lowest border border-outline-variant rounded-md text-body-sm text-on-surface px-gutter-sm py-gutter-sm focus:outline-none focus:ring-0">
+              <option value="All">All Statuses</option>
+              <option value="Solved">Solved</option>
+              <option value="Attempted">Attempted</option>
+              <option value="Unsolved">Unsolved</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Concept / Topic Pills -->
+        <div id="all-topic-pills" class="flex items-center gap-gutter-xs flex-wrap pt-gutter-sm border-t border-outline-variant">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Problem Table -->
+      <div class="glass-panel rounded-lg overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low">
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-sm text-on-surface-variant uppercase w-16">Status</th>
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-sm text-on-surface-variant uppercase w-20">ID</th>
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-sm text-on-surface-variant uppercase">Problem Title</th>
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-sm text-on-surface-variant uppercase">Track &amp; Concept</th>
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-sm text-on-surface-variant uppercase w-28">Difficulty</th>
+                <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-sm text-on-surface-variant uppercase w-28 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="all-problems-tbody" class="divide-y divide-outline-variant">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Footer -->
+        <div class="px-gutter-md py-gutter-sm bg-surface-container-low border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <span id="all-pagination-info" class="font-body text-body-sm text-on-surface-variant tabular-nums">Showing 1–20 of 800</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="all-prev-btn" type="button" class="glass-control px-gutter-sm py-gutter-xs rounded text-label-sm text-on-surface hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed">Prev</button>
+            <span id="all-page-indicator" class="px-gutter-sm font-code text-code-sm text-on-surface tabular-nums">Page 1 / 40</span>
+            <button id="all-next-btn" type="button" class="glass-control px-gutter-sm py-gutter-xs rounded text-label-sm text-on-surface hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: BEGINNER (60 NORMAL PROBLEMS) ==================== -->
+    <section id="view-beginner" hidden class="max-w-[1440px] mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Beginner • Normal</span>
+            <span class="font-code text-code-sm text-on-surface-variant tabular-nums">60 Foundational Tasks</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Beginner Programming Track</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+            Master output printing, variables, basic I/O, arithmetic, conditionals, and loops before diving into Data Structures.
+          </p>
+        </div>
+
+        <!-- Exact Difficulty Split: 25 Easy, 20 Medium, 15 Hard -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant flex flex-col items-center">
+            <span class="font-label text-label-sm text-on-success-container">Easy</span>
+            <span id="beg-easy-stat" class="font-code text-code-md text-on-surface tabular-nums">0 / 25</span>
+          </div>
+          <div class="px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant flex flex-col items-center">
+            <span class="font-label text-label-sm text-on-warning-container">Medium</span>
+            <span id="beg-med-stat" class="font-code text-code-md text-on-surface tabular-nums">0 / 20</span>
+          </div>
+          <div class="px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant flex flex-col items-center">
+            <span class="font-label text-label-sm text-on-error-container">Hard</span>
+            <span id="beg-hard-stat" class="font-code text-code-md text-on-surface tabular-nums">0 / 15</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beginner Difficulty Filter -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xs flex-wrap">
+          <button data-beg-diff="All" type="button" class="beg-diff-btn px-gutter-md py-gutter-xs rounded text-label-lg font-label bg-primary text-on-primary">All (60)</button>
+          <button data-beg-diff="Easy" type="button" class="beg-diff-btn px-gutter-md py-gutter-xs rounded text-label-lg font-label bg-surface-container border border-outline-variant text-on-success-container hover:border-success">Easy (25)</button>
+          <button data-beg-diff="Medium" type="button" class="beg-diff-btn px-gutter-md py-gutter-xs rounded text-label-lg font-label bg-surface-container border border-outline-variant text-on-warning-container hover:border-warning">Medium (20)</button>
+          <button data-beg-diff="Hard" type="button" class="beg-diff-btn px-gutter-md py-gutter-xs rounded text-label-lg font-label bg-surface-container border border-outline-variant text-on-error-container hover:border-error">Hard (15)</button>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+          <input id="beg-search-input" type="text" placeholder="Filter beginner tasks..." class="w-full pl-9 pr-gutter-md py-gutter-xs rounded bg-surface-container border border-outline-variant text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </div>
+      </div>
+
+      <!-- Beginner Grid/List -->
+      <div id="beginner-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: DSA CONCEPTS (740) ==================== -->
+    <section id="view-dsa" hidden class="max-w-[1440px] mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">DSA Concepts Hub</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            740 structured algorithmic problems organized across 10 core Data Structures &amp; Algorithms folders.
+          </p>
+        </div>
+        <button id="dsa-clear-concept-btn" hidden type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container border border-outline-variant text-label-lg text-on-surface hover:border-primary">
+          <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+          <span>All Concept Folders</span>
+        </button>
+      </div>
+
+      <!-- 10 Concept Folder Cards -->
+      <div id="dsa-folders-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-gutter-md">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Filtered Concept Problems List -->
+      <div id="dsa-problems-panel" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <div class="px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <i data-lucide="folder-open" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+            <h2 id="dsa-active-folder-title" class="font-title text-title-md text-on-surface">Arrays &amp; Hashing</h2>
+            <span id="dsa-active-folder-count" class="font-code text-code-sm text-primary tabular-nums">0 / 90 Solved</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button data-dsa-diff="All" type="button" class="dsa-diff-btn px-gutter-sm py-gutter-xs rounded text-label-sm bg-primary text-on-primary">All</button>
+            <button data-dsa-diff="Easy" type="button" class="dsa-diff-btn px-gutter-sm py-gutter-xs rounded text-label-sm bg-surface-container text-on-success-container border border-outline-variant">Easy</button>
+            <button data-dsa-diff="Medium" type="button" class="dsa-diff-btn px-gutter-sm py-gutter-xs rounded text-label-sm bg-surface-container text-on-warning-container border border-outline-variant">Medium</button>
+            <button data-dsa-diff="Hard" type="button" class="dsa-diff-btn px-gutter-sm py-gutter-xs rounded text-label-sm bg-surface-container text-on-error-container border border-outline-variant">Hard</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low">
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase w-16">Status</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase w-20">ID</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Title</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase w-28">Difficulty</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase w-28 text-right">Solve</th>
+              </tr>
+            </thead>
+            <tbody id="dsa-problems-tbody" class="divide-y divide-outline-variant">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+        <div class="px-gutter-md py-gutter-sm bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+          <span id="dsa-pagination-info" class="font-body text-body-sm text-on-surface-variant tabular-nums">Showing 1–15</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="dsa-prev-btn" type="button" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant text-label-sm text-on-surface hover:border-primary disabled:opacity-40">Prev</button>
+            <span id="dsa-page-indicator" class="px-gutter-sm font-code text-code-sm text-on-surface tabular-nums">Page 1</span>
+            <button id="dsa-next-btn" type="button" class="px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant text-label-sm text-on-surface hover:border-primary disabled:opacity-40">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: CODE WORKSPACE (SPLIT-SCREEN) ==================== -->
+    <section id="view-workspace" hidden class="max-w-[1440px] mx-auto px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Accepted Banner (shown dynamically on Submit pass) -->
+      <div id="ws-accepted-banner" hidden class="animate-accepted bg-success-container border border-success rounded-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <i data-lucide="check-circle-2" class="w-6 h-6 text-on-success-container" aria-hidden="true"></i>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-success-container">Accepted — All Test Cases Passed</h2>
+            <p id="ws-accepted-meta" class="font-body text-body-sm text-on-success-container tabular-nums">Runtime: 12 ms • Saved to your Prehubs profile</p>
+          </div>
+        </div>
+        <button id="ws-next-problem-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-success text-on-success font-label text-label-lg hover:opacity-90">Next Problem</button>
+      </div>
+
+      <!-- Split Screen Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+        <!-- Left Pane: Problem Description -->
+        <article class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-md flex flex-col overflow-hidden">
+          <div class="px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <button id="ws-back-btn" type="button" class="inline-flex items-center gap-gutter-xs text-label-lg text-on-surface-variant hover:text-primary">
+              <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Back to List</span>
+            </button>
+            <div class="flex items-center gap-gutter-xs">
+              <span id="ws-track-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-primary font-label text-label-sm">Beginner • Normal</span>
+              <span id="ws-diff-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Easy</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg flex flex-col gap-gutter-md overflow-y-auto max-h-[760px]">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h1 id="ws-problem-title" class="font-headline text-headline-lg text-on-surface">1. Print Hello World</h1>
+              <span id="ws-solved-pill" hidden class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+                <i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Solved</span>
+              </span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm text-body-sm text-on-surface-variant">
+              <span id="ws-concept-label" class="font-label text-label-sm text-secondary">Concept: Output Basics</span>
+            </div>
+
+            <div id="ws-problem-desc" class="font-body text-body-md text-on-surface leading-relaxed">
+              Write a program that prints the exact string <code class="font-code text-code-sm px-1.5 py-0.5 rounded bg-surface-container-high text-primary">Hello World</code> to standard output.
+            </div>
+
+            <!-- Examples -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface">Examples</h2>
+              <div id="ws-examples-list" class="flex flex-col gap-gutter-sm">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Constraints -->
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+              <h2 class="font-title text-title-md text-on-surface">Constraints</h2>
+              <ul id="ws-constraints-list" class="list-disc list-inside font-code text-code-sm text-on-surface-variant flex flex-col gap-gutter-xs">
+                <!-- Populated dynamically -->
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Pane: Code Editor + Live Execution Console -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <!-- Editor Card -->
+          <div class="bg-surface-container border border-outline-variant rounded-md flex flex-col overflow-hidden">
+            <!-- Editor Toolbar -->
+            <div class="px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <label for="ws-lang-select" class="font-label text-label-sm text-on-surface-variant">Language:</label>
+                <select id="ws-lang-select" class="rounded bg-surface-container border border-outline-variant text-label-lg text-on-surface px-gutter-sm py-gutter-xs focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="python">Python</option>
+                  <option value="c">C</option>
+                  <option value="cpp">C++</option>
+                  <option value="java">Java</option>
+                  <option value="rust">Rust</option>
+                  <option value="javascript">JavaScript</option>
+                  <option value="go">Go</option>
+                  <option value="csharp">C#</option>
+                  <option value="typescript">TypeScript</option>
+                  <option value="kotlin">Kotlin</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <button id="ws-reset-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant text-label-lg text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors duration-state-change">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Reset Code</span>
+                </button>
+                <button id="ws-run-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high border border-primary text-label-lg text-primary hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                  <i data-lucide="play" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Run Code</span>
+                </button>
+                <button id="ws-submit-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-success text-on-success font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                  <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Submit Code</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Code Textarea with Line Numbers Feel -->
+            <div class="relative bg-surface-container-lowest">
+              <textarea id="ws-code-editor" spellcheck="false" rows="16" aria-label="Code Editor" class="w-full p-gutter-md bg-surface-container-lowest text-on-surface font-code text-code-md border-0 focus:ring-0 resize-y leading-relaxed"></textarea>
+            </div>
+          </div>
+
+          <!-- Console / Error Monitor Panel -->
+          <div class="bg-surface-container border border-outline-variant rounded-md flex flex-col overflow-hidden">
+            <div class="px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+              <div class="flex items-center gap-gutter-sm">
+                <i data-lucide="terminal-square" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                <h2 class="font-title text-title-md text-on-surface">Console &amp; Execution Monitor</h2>
+              </div>
+              <span id="ws-console-status" class="font-label text-label-sm text-on-surface-variant">Ready</span>
+            </div>
+            <div id="ws-console-body" class="p-gutter-md flex flex-col gap-gutter-sm min-h-[180px] max-h-[280px] overflow-y-auto">
+              <p class="font-body text-body-sm text-on-surface-variant">Click <strong>Run Code</strong> to test against sample cases or <strong>Submit Code</strong> to grade all test cases.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: PROFILE & LIVE MONITOR DASHBOARD ==================== -->
+    <section id="view-profile" hidden class="max-w-[1440px] mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Profile Header -->
+      <div class="glass-panel rounded-lg p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container border border-outline-variant flex items-center justify-center font-headline text-headline-lg shrink-0">
+            AK
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h1 class="font-headline text-display-lg text-on-surface">Alex Rivera</h1>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container border border-outline-variant font-code text-code-sm text-on-primary-container">@arivera_dev</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                <i data-lucide="flame" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>12 Day Streak</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant">Global Rank <strong class="text-on-surface font-code tabular-nums">#4,218</strong> • Full-Stack &amp; Systems Track</p>
+          </div>
+        </div>
+        <button id="profile-continue-btn" type="button" class="tactile-press inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container border border-outline-variant font-label text-label-lg hover:bg-primary hover:text-on-primary">
+          <i data-lucide="play-circle" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Resume Coding</span>
+        </button>
+      </div>
+
+      <!-- Top Metrics Grid: 800-Problem Live Ring + Activity Heatmap -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+        <!-- 800-Problem Live Progress Ring -->
+        <div class="lg:col-span-7 glass-panel rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">800-Problem Mastery</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Live Sync</span>
+          </div>
+          <div class="flex items-center gap-gutter-lg">
+            <div class="relative w-32 h-32 shrink-0">
+              <svg class="w-32 h-32 -rotate-90" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" stroke="#E2E8F0" stroke-width="10" fill="none"></circle>
+                <circle id="prof-ring-circle" cx="60" cy="60" r="52" stroke="#0284C7" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="prof-ring-total" class="font-headline text-headline-lg text-on-surface tabular-nums">0</span>
+                <span class="font-code text-code-sm text-on-surface-variant tabular-nums">/ 800</span>
+              </div>
+            </div>
+
+            <div class="flex-1 flex flex-col gap-gutter-sm">
+              <div>
+                <div class="flex justify-between text-label-sm mb-1">
+                  <span class="text-on-success-container">Easy</span>
+                  <span id="prof-easy-count" class="font-code text-on-surface tabular-nums">0 / 265</span>
+                </div>
+                <div class="h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                  <div id="prof-easy-bar" class="h-full bg-success rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-label-sm mb-1">
+                  <span class="text-on-warning-container">Medium</span>
+                  <span id="prof-med-count" class="font-code text-on-surface tabular-nums">0 / 340</span>
+                </div>
+                <div class="h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                  <div id="prof-med-bar" class="h-full bg-warning rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-label-sm mb-1">
+                  <span class="text-on-error-container">Hard</span>
+                  <span id="prof-hard-count" class="font-code text-on-surface tabular-nums">0 / 195</span>
+                </div>
+                <div class="h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                  <div id="prof-hard-bar" class="h-full bg-error rounded-full" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tracks Progress -->
+          <div class="pt-gutter-sm border-t border-outline-variant grid grid-cols-2 gap-gutter-sm">
+            <div class="glass-control rounded-md p-gutter-sm flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-primary-container">Beginner (Normal)</span>
+              <span id="prof-beg-track" class="font-headline text-headline-md text-on-surface tabular-nums">0 / 60</span>
+            </div>
+            <div class="glass-control rounded-md p-gutter-sm flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-secondary-container">DSA Concepts</span>
+              <span id="prof-dsa-track" class="font-headline text-headline-md text-on-surface tabular-nums">0 / 740</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Streak Heatmap -->
+        <div class="lg:col-span-5 glass-panel rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Activity Heatmap</h2>
+            <span class="font-body text-body-sm text-on-surface-variant">Last 16 Weeks</span>
+          </div>
+          <div id="prof-heatmap" class="grid grid-cols-16 gap-1.5 overflow-x-auto pb-1" style="grid-template-columns: repeat(16, minmax(0, 1fr));">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="flex items-center justify-between text-label-sm text-on-surface-variant pt-gutter-xs border-t border-outline-variant">
+            <span>Less</span>
+            <div class="flex items-center gap-1">
+              <span class="w-3 h-3 rounded-sm bg-surface-container-highest"></span>
+              <span class="w-3 h-3 rounded-sm bg-primary-container"></span>
+              <span class="w-3 h-3 rounded-sm bg-success-container"></span>
+              <span class="w-3 h-3 rounded-sm bg-success"></span>
+            </div>
+            <span>More</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comprehensive 10-Language Stats & Mastery -->
+      <div class="glass-panel rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Language Stats &amp; Mastery</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Solved problem counts and proficiency tiers across all 10 supported languages.</p>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-code text-code-sm tabular-nums">10 Languages</span>
+        </div>
+        <div id="prof-lang-stats" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-gutter-sm">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Detailed Completed Coding Concepts Breakdown -->
+      <div class="glass-panel rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Completed Coding Concepts &amp; Mastery</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Individual progress trackers and mastery tiers across all 11 curriculum topics.</p>
+          </div>
+          <span id="prof-concepts-summary" class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-code text-code-sm tabular-nums">11 Topics Tracked</span>
+        </div>
+        <div id="prof-concept-bars" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter-md">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Recent Activity & Status Log Table -->
+      <div class="glass-panel rounded-lg overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Recent Activity &amp; Status Log</h2>
+          <span class="font-label text-label-sm text-on-surface-variant">Live Execution Monitor</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low">
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Problem</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Track</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Language</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Status</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Runtime</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase text-right">Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="prof-activity-tbody" class="divide-y divide-outline-variant">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Quick Problem Preview Modal (Light Frosted Glass) -->
+  <div id="quick-preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="qp-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-inverse-surface/20 backdrop-blur-sm">
+    <div class="glass-popover animate-modal-in w-full max-w-lg rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span id="qp-track" class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">DSA • Strings</span>
+            <span id="qp-diff" class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Easy</span>
+          </div>
+          <h2 id="qp-title" class="font-headline text-headline-md text-on-surface">#151. Valid Anagram</h2>
+        </div>
+        <button id="qp-close-btn" type="button" aria-label="Close preview" class="glass-control tactile-press w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <p id="qp-desc" class="font-body text-body-md text-on-surface-variant">
+        Solve this problem using optimal algorithmic techniques.
+      </p>
+
+      <div id="qp-example" class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-sm font-code text-code-sm text-on-surface flex flex-col gap-1">
+      </div>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <button id="qp-cancel-btn" type="button" class="glass-control tactile-press px-gutter-md py-gutter-xs rounded text-label-lg text-on-surface-variant hover:text-on-surface">Close</button>
+        <button id="qp-open-ws-btn" type="button" class="tactile-press px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container border border-outline-variant font-label text-label-lg hover:bg-primary hover:text-on-primary">Open in Workspace →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe localStorage wrapper for sandboxed iframes
+      const safeStorage = {
+        get(key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (e) {
+            return fallback;
+          }
+        },
+        set(key, val) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {
+            // Ignore opaque origin storage restrictions
+          }
+        }
+      };
+
+      // ==================== 1. CATALOG GENERATION (EXACT 800 PROBLEMS) ====================
+      const BEGINNER_TEMPLATES = [
+        { title: 'Print Hello World', diff: 'Easy', concept: 'Output Basics', desc: 'Write a program that prints "Hello World" to standard output.', exIn: 'None', exOut: 'Hello World', expectedToken: 'Hello World' },
+        { title: 'Assign a = 5 and Print a', diff: 'Easy', concept: 'Variables', desc: 'Declare a variable named a, assign it the integer value 5, and print its value.', exIn: 'None', exOut: '5', expectedToken: '5' },
+        { title: 'Print Your Name & Age', diff: 'Easy', concept: 'Variables', desc: 'Store a name and age in two variables and print them on separate lines.', exIn: 'None', exOut: 'Prehubs\\n20', expectedToken: '20' },
+        { title: 'Sum of Two Integers', diff: 'Easy', concept: 'Arithmetic', desc: 'Given two integers a = 7 and b = 3, compute and print their sum.', exIn: 'a = 7, b = 3', exOut: '10', expectedToken: '10' },
+        { title: 'Swap Two Variables', diff: 'Easy', concept: 'Variables', desc: 'Swap the values of two variables x and y and print the updated values.', exIn: 'x = 4, y = 9', exOut: '9 4', expectedToken: '9' },
+        { title: 'Check Even or Odd', diff: 'Easy', concept: 'Conditionals', desc: 'Determine whether an integer n is Even or Odd.', exIn: 'n = 14', exOut: 'Even', expectedToken: 'Even' },
+        { title: 'Maximum of Two Numbers', diff: 'Easy', concept: 'Conditionals', desc: 'Read two integers and output the larger one.', exIn: '12 25', exOut: '25', expectedToken: '25' },
+        { title: 'Celsius to Fahrenheit', diff: 'Easy', concept: 'Arithmetic', desc: 'Convert a temperature from Celsius to Fahrenheit using (C * 9/5) + 32.', exIn: 'C = 25', exOut: '77', expectedToken: '77' },
+        { title: 'Print 1 to N Using Loop', diff: 'Easy', concept: 'Loops', desc: 'Use a for loop to print numbers from 1 to N.', exIn: 'N = 5', exOut: '1 2 3 4 5', expectedToken: '5' },
+        { title: 'Factorial of a Number', diff: 'Medium', concept: 'Loops', desc: 'Compute N! iteratively using a loop.', exIn: 'N = 5', exOut: '120', expectedToken: '120' },
+        { title: 'Reverse a Number', diff: 'Medium', concept: 'Loops', desc: 'Reverse the digits of a given positive integer.', exIn: 'n = 1234', exOut: '4321', expectedToken: '4321' },
+        { title: 'Check Prime Number', diff: 'Medium', concept: 'Conditionals', desc: 'Return true if n is a prime number, otherwise false.', exIn: 'n = 17', exOut: 'true', expectedToken: 'true' },
+        { title: 'Fibonacci Series up to N', diff: 'Medium', concept: 'Loops', desc: 'Print the first N terms of the Fibonacci sequence.', exIn: 'N = 6', exOut: '0 1 1 2 3 5', expectedToken: '5' },
+        { title: 'Count Digits in Integer', diff: 'Medium', concept: 'Loops', desc: 'Count the total number of digits in an integer.', exIn: 'n = 90812', exOut: '5', expectedToken: '5' },
+        { title: 'Armstrong Number Check', diff: 'Hard', concept: 'Loops', desc: 'Verify if a 3-digit number equals the sum of cubes of its digits.', exIn: 'n = 153', exOut: 'true', expectedToken: 'true' },
+        { title: 'Hollow Pyramid Pattern', diff: 'Hard', concept: 'Loops', desc: 'Print a centered hollow star pyramid of height N.', exIn: 'N = 4', exOut: '   *\\n  * *\\n *   *\\n*******', expectedToken: '*' }
+      ];
+
+      const DSA_FOLDERS = [
+        { id: 'arrays', name: 'Arrays & Hashing', count: 90, icon: 'layout-grid', desc: 'Prefix sums, hash maps, frequency counters, and in-place array transforms.' },
+        { id: 'strings', name: 'Strings', count: 75, icon: 'type', desc: 'Two-pointer palindromes, anagrams, rolling hashes, and KMP pattern matching.' },
+        { id: 'linked-lists', name: 'Linked Lists', count: 65, icon: 'link', desc: 'Fast/slow pointers, cycle detection, reversal, and LRU cache structures.' },
+        { id: 'stack-queue', name: 'Stack & Queue', count: 65, icon: 'layers', desc: 'Monotonic stacks, sliding window deque, and expression evaluation.' },
+        { id: 'trees', name: 'Trees & BST', count: 85, icon: 'git-fork', desc: 'DFS traversals, BFS level order, LCA, and balanced binary search trees.' },
+        { id: 'graphs', name: 'Graphs', count: 85, icon: 'share-2', desc: 'Dijkstra, topological sort, union-find, and strongly connected components.' },
+        { id: 'dp', name: 'Dynamic Programming', count: 95, icon: 'grid', desc: 'Memoization, 1D/2D tabulation, knapsack, and state-machine transitions.' },
+        { id: 'recursion', name: 'Recursion & Backtracking', count: 65, icon: 'repeat', desc: 'Permutations, subsets, N-Queens, and constraint-pruned search.' },
+        { id: 'sorting', name: 'Sorting & Searching', count: 65, icon: 'arrow-up-down', desc: 'Binary search on answer, merge sort inversions, and quickselect.' },
+        { id: 'bits', name: 'Bit Manipulation', count: 50, icon: 'binary', desc: 'XOR tricks, bitmask DP, popcount, and power-of-two invariants.' }
+      ];
+
+      const DSA_TITLES_BY_FOLDER = {
+        arrays: ['Two Sum', 'Contains Duplicate', 'Group Anagrams', 'Top K Frequent Elements', 'Product of Array Except Self', 'Longest Consecutive Sequence', 'Subarray Sum Equals K', 'Encode and Decode Strings'],
+        strings: ['Valid Anagram', 'Valid Palindrome', 'Longest Substring Without Repeating', 'Minimum Window Substring', 'Longest Palindromic Substring', 'String Compression'],
+        'linked-lists': ['Reverse Linked List', 'Merge Two Sorted Lists', 'Linked List Cycle', 'Remove Nth Node From End', 'Reorder List', 'LRU Cache'],
+        'stack-queue': ['Valid Parentheses', 'Min Stack', 'Evaluate Reverse Polish Notation', 'Daily Temperatures', 'Largest Rectangle in Histogram', 'Sliding Window Maximum'],
+        trees: ['Invert Binary Tree', 'Maximum Depth of Binary Tree', 'Binary Tree Level Order Traversal', 'Validate Binary Search Tree', 'Lowest Common Ancestor of BST', 'Serialize and Deserialize Binary Tree'],
+        graphs: ['Number of Islands', 'Clone Graph', 'Course Schedule', 'Pacific Atlantic Water Flow', 'Network Delay Time', 'Word Ladder'],
+        dp: ['Climbing Stairs', 'House Robber', 'Coin Change', 'Longest Increasing Subsequence', 'Edit Distance', '0/1 Knapsack', 'Burst Balloons'],
+        recursion: ['Subsets', 'Combination Sum', 'Permutations', 'Word Search', 'N-Queens', 'Sudoku Solver'],
+        sorting: ['Binary Search', 'Search in Rotated Sorted Array', 'Find Minimum in Rotated Array', 'Koko Eating Bananas', 'Median of Two Sorted Arrays', 'Merge Intervals'],
+        bits: ['Single Number', 'Number of 1 Bits', 'Counting Bits', 'Reverse Bits', 'Missing Number', 'Sum of Two Integers']
+      };
+
+      const PROBLEMS = [];
+
+      // Build exact 60 Beginner Problems: 25 Easy, 20 Medium, 15 Hard
+      for (let i = 1; i <= 60; i++) {
+        let diff = 'Easy';
+        if (i > 25 && i <= 45) diff = 'Medium';
+        else if (i > 45) diff = 'Hard';
+
+        const tpl = BEGINNER_TEMPLATES[(i - 1) % BEGINNER_TEMPLATES.length];
+        const suffix = i <= BEGINNER_TEMPLATES.length ? '' : ` — Practice #${i}`;
+        PROBLEMS.push({
+          id: i,
+          title: `${tpl.title}${suffix}`,
+          track: 'Beginner',
+          concept: tpl.concept,
+          folderId: 'beginner',
+          difficulty: diff,
+          desc: tpl.desc,
+          examples: [{ input: tpl.exIn, output: tpl.exOut }],
+          constraints: ['Time Limit: 1000 ms', 'Memory Limit: 256 MB'],
+          expectedToken: tpl.expectedToken
+        });
+      }
+
+      // Build exact 740 DSA Problems (IDs 61 to 800)
+      let currentId = 61;
+      DSA_FOLDERS.forEach((folder) => {
+        const baseTitles = DSA_TITLES_BY_FOLDER[folder.id];
+        for (let k = 0; k < folder.count; k++) {
+          const ratio = k / folder.count;
+          const diff = ratio < 0.32 ? 'Easy' : ratio < 0.76 ? 'Medium' : 'Hard';
+          const baseTitle = baseTitles[k % baseTitles.length];
+          const variant = k < baseTitles.length ? '' : ` ${Math.floor(k / baseTitles.length) + 1}`;
+          PROBLEMS.push({
+            id: currentId++,
+            title: `${baseTitle}${variant}`,
+            track: 'DSA',
+            concept: folder.name,
+            folderId: folder.id,
+            difficulty: diff,
+            desc: `Solve "${baseTitle}${variant}" using optimal ${folder.name} techniques. Analyze time and space complexity to pass all hidden edge cases.`,
+            examples: [
+              { input: 'nums = [2, 7, 11, 15], target = 9', output: '[0, 1]' },
+              { input: 'nums = [3, 2, 4], target = 6', output: '[1, 2]' }
+            ],
+            constraints: ['1 <= n <= 10^5', 'Expected Time Complexity: O(n) or O(n log n)', 'Memory Limit: 256 MB'],
+            expectedToken: null
+          });
+        }
+      });
+
+      // ==================== 2. STARTER BOILERPLATES (10 LANGUAGES) ====================
+      const LANGUAGES = [
+        { id: 'python', name: 'Python' },
+        { id: 'c', name: 'C' },
+        { id: 'cpp', name: 'C++' },
+        { id: 'java', name: 'Java' },
+        { id: 'rust', name: 'Rust' },
+        { id: 'javascript', name: 'JavaScript' },
+        { id: 'go', name: 'Go' },
+        { id: 'csharp', name: 'C#' },
+        { id: 'typescript', name: 'TypeScript' },
+        { id: 'kotlin', name: 'Kotlin' }
+      ];
+
+      function getBoilerplate(problem, lang) {
+        const isHello = problem.id === 1;
+        const isAssignA = problem.id === 2;
+        const map = {
+          python: isHello
+            ? `# Prehubs Problem #1: Print Hello World\nprint("Hello World")`
+            : isAssignA
+            ? `# Prehubs Problem #2: Assign a = 5 and print a\na = 5\nprint(a)`
+            : `# ${problem.id}. ${problem.title} (${problem.track})\ndef solve():\n    # Write your solution here\n    return True\n\nif __name__ == "__main__":\n    print(solve())`,
+          c: isHello
+            ? `#include <stdio.h>\n\nint main() {\n    printf("Hello World\\n");\n    return 0;\n}`
+            : `#include <stdio.h>\n\nint main() {\n    // ${problem.id}. ${problem.title}\n    int a = 5;\n    printf("%d\\n", a);\n    return 0;\n}`,
+          cpp: `#include <iostream>\nusing namespace std;\n\nint main() {\n    // ${problem.id}. ${problem.title}\n    ${isHello ? 'cout << "Hello World" << endl;' : 'int a = 5;\n    cout << a << endl;'}\n    return 0;\n}`,
+          java: `public class Main {\n    public static void main(String[] args) {\n        // ${problem.id}. ${problem.title}\n        ${isHello ? 'System.out.println("Hello World");' : 'int a = 5;\n        System.out.println(a);'}\n    }\n}`,
+          rust: `fn main() {\n    // ${problem.id}. ${problem.title}\n    ${isHello ? 'println!("Hello World");' : 'let a = 5;\n    println!("{}", a);'}\n}`,
+          javascript: `// ${problem.id}. ${problem.title}\nfunction solve() {\n  ${isHello ? 'console.log("Hello World");' : 'const a = 5;\n  console.log(a);'}\n}\nsolve();`,
+          go: `package main\nimport "fmt"\n\nfunc main() {\n    // ${problem.id}. ${problem.title}\n    ${isHello ? 'fmt.Println("Hello World")' : 'a := 5\n    fmt.Println(a)'}\n}`,
+          csharp: `using System;\n\nclass Program {\n    static void Main() {\n        // ${problem.id}. ${problem.title}\n        ${isHello ? 'Console.WriteLine("Hello World");' : 'int a = 5;\n        Console.WriteLine(a);'}\n    }\n}`,
+          typescript: `// ${problem.id}. ${problem.title}\nfunction solve(): void {\n  ${isHello ? 'console.log("Hello World");' : 'const a: number = 5;\n  console.log(a);'}\n}\nsolve();`,
+          kotlin: `fun main() {\n    // ${problem.id}. ${problem.title}\n    ${isHello ? 'println("Hello World")' : 'val a = 5\n    println(a)'}\n}`
+        };
+        return map[lang] || map.python;
+      }
+
+      // ==================== 3. APPLICATION STATE & PERSISTENCE ====================
+      const DEFAULT_STATE = {
+        activeView: 'profile',
+        allPage: 1,
+        allSearch: '',
+        allDifficulty: 'All',
+        allStatus: 'All',
+        allTopic: 'Strings',
+        begDifficulty: 'All',
+        begSearch: '',
+        dsaFolder: 'arrays',
+        dsaDifficulty: 'All',
+        dsaPage: 1,
+        activeProblemId: 151,
+        activeLang: 'python',
+        solvedIds: [1, 2, 3, 4, 5, 61, 62, 63, 64, 151, 152, 153, 356, 357],
+        attemptedIds: [3, 63],
+        savedCode: {},
+        langStats: { python: 5, cpp: 3, c: 2, rust: 2, java: 1, javascript: 1, go: 0, csharp: 0, typescript: 0, kotlin: 0 },
+        activityLog: [
+          { problemId: 62, title: 'Contains Duplicate', track: 'DSA', lang: 'Python', status: 'Accepted', runtime: '14 ms', time: '2m ago' },
+          { problemId: 151, title: 'Valid Anagram', track: 'DSA', lang: 'Rust', status: 'Accepted', runtime: '3 ms', time: '18m ago' },
+          { problemId: 63, title: 'Group Anagrams', track: 'DSA', lang: 'C++', status: 'Wrong Answer', runtime: '21 ms', time: '1h ago' },
+          { problemId: 2, title: 'Assign a = 5 and Print a', track: 'Beginner', lang: 'Python', status: 'Accepted', runtime: '9 ms', time: '3h ago' }
+        ]
+      };
+
+      let state = Object.assign({}, DEFAULT_STATE, safeStorage.get('prehubs_light_state_v1', {}));
+
+      function saveState() {
+        safeStorage.set('prehubs_light_state_v1', state);
+      }
+
+      function getStatus(id) {
+        if (state.solvedIds.includes(id)) return 'Solved';
+        if (state.attemptedIds.includes(id)) return 'Attempted';
+        return 'Unsolved';
+      }
+
+      function diffBadgeHtml(diff) {
+        if (diff === 'Easy') return `<span class="inline-flex px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Easy</span>`;
+        if (diff === 'Medium') return `<span class="inline-flex px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span>`;
+        return `<span class="inline-flex px-gutter-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Hard</span>`;
+      }
+
+      function statusIconHtml(id) {
+        const st = getStatus(id);
+        if (st === 'Solved') return `<i data-lucide="check-circle-2" class="w-4 h-4 text-success" aria-label="Solved"></i>`;
+        if (st === 'Attempted') return `<i data-lucide="clock" class="w-4 h-4 text-warning" aria-label="Attempted"></i>`;
+        return `<i data-lucide="circle" class="w-4 h-4 text-outline" aria-label="Unsolved"></i>`;
+      }
+
+      // ==================== 4. NAVIGATION ====================
+      function switchView(viewName) {
+        state.activeView = viewName;
+        saveState();
+
+        ['all', 'beginner', 'dsa', 'workspace', 'profile'].forEach((v) => {
+          const el = document.getElementById(`view-${v}`);
+          if (el) el.hidden = v !== viewName;
+        });
+
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const isActive = btn.getAttribute('data-nav') === viewName;
+          btn.className = isActive
+            ? 'nav-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-label-lg font-label bg-primary-container text-on-primary-container border border-outline-variant transition-colors duration-state-change whitespace-nowrap'
+            : 'nav-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-label-lg font-label text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change whitespace-nowrap';
+        });
+
+        updateHeaderCounters();
+        if (viewName === 'all') renderAllProblems();
+        if (viewName === 'beginner') renderBeginner();
+        if (viewName === 'dsa') renderDSA();
+        if (viewName === 'workspace') renderWorkspace();
+        if (viewName === 'profile') renderProfile();
+        lucide.createIcons();
+      }
+
+      function openProblem(problemId) {
+        state.activeProblemId = problemId;
+        switchView('workspace');
+      }
+
+      function updateHeaderCounters() {
+        const totalSolved = state.solvedIds.length;
+        document.getElementById('header-solved-count').textContent = `${totalSolved} / 800 Solved`;
+      }
+
+      // ==================== 5. VIEW 1: ALL PROBLEMS ====================
+      const TOPIC_FILTERS = ['All', 'Beginner • Normal', ...DSA_FOLDERS.map(f => f.name)];
+
+      function renderAllTopicPills() {
+        const container = document.getElementById('all-topic-pills');
+        container.innerHTML = TOPIC_FILTERS.map((topic) => {
+          const active = state.allTopic === topic;
+          return `<button data-topic="${topic}" type="button" class="all-topic-btn tactile-press px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ${
+            active
+              ? 'bg-primary-container text-on-primary-container border border-primary ring-2 ring-primary/20 shadow-sm'
+              : 'bg-surface-container-low text-on-surface-variant border border-outline-variant hover:text-on-surface hover:border-primary'
+          }">${topic}</button>`;
+        }).join('');
+
+        container.querySelectorAll('.all-topic-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.allTopic = btn.getAttribute('data-topic');
+            state.allPage = 1;
+            renderAllProblems();
+          });
+        });
+      }
+
+      function openQuickPreview(problemId) {
+        const p = PROBLEMS.find(item => item.id === problemId);
+        if (!p) return;
+        const modal = document.getElementById('quick-preview-modal');
+        document.getElementById('qp-title').textContent = `#${p.id}. ${p.title}`;
+        document.getElementById('qp-track').textContent = p.track === 'Beginner' ? 'Beginner • Normal' : `DSA • ${p.concept}`;
+        const qpDiff = document.getElementById('qp-diff');
+        qpDiff.outerHTML = diffBadgeHtml(p.difficulty).replace('<span ', '<span id="qp-diff" ');
+        document.getElementById('qp-desc').textContent = p.desc;
+        document.getElementById('qp-example').innerHTML = `
+          <div><span class="text-on-surface-variant">Input:</span> ${p.examples[0].input}</div>
+          <div><span class="text-on-surface-variant">Output:</span> <span class="text-on-primary-container">${p.examples[0].output}</span></div>
+        `;
+        document.getElementById('qp-open-ws-btn').onclick = () => {
+          modal.hidden = true;
+          openProblem(p.id);
+        };
+        modal.hidden = false;
+        lucide.createIcons();
+      }
+
+      function renderAllProblems() {
+        renderAllTopicPills();
+        document.getElementById('all-solved-badge').textContent = state.solvedIds.length;
+        document.getElementById('all-attempted-badge').textContent = state.attemptedIds.length;
+
+        const q = state.allSearch.trim().toLowerCase();
+        const filtered = PROBLEMS.filter((p) => {
+          if (q && !p.title.toLowerCase().includes(q) && String(p.id) !== q) return false;
+          if (state.allDifficulty !== 'All' && p.difficulty !== state.allDifficulty) return false;
+          if (state.allStatus !== 'All' && getStatus(p.id) !== state.allStatus) return false;
+          if (state.allTopic !== 'All') {
+            if (state.allTopic === 'Beginner • Normal' && p.track !== 'Beginner') return false;
+            if (state.allTopic !== 'Beginner • Normal' && p.concept !== state.allTopic) return false;
+          }
+          return true;
+        });
+
+        const pageSize = 20;
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (state.allPage > totalPages) state.allPage = totalPages;
+        const start = (state.allPage - 1) * pageSize;
+        const pageItems = filtered.slice(start, start + pageSize);
+
+        const tbody = document.getElementById('all-problems-tbody');
+        if (pageItems.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="px-gutter-md py-gutter-xl text-center text-body-md text-on-surface-variant">No problems match your current filters.</td></tr>`;
+        } else {
+          tbody.innerHTML = pageItems.map((p) => `
+            <tr data-prob-id="${p.id}" class="prob-row glass-row transition-colors duration-state-change cursor-pointer">
+              <td class="px-gutter-md py-gutter-md">${statusIconHtml(p.id)}</td>
+              <td class="px-gutter-md py-gutter-md font-code text-code-sm text-on-surface-variant tabular-nums">#${p.id}</td>
+              <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">${p.title}</td>
+              <td class="px-gutter-md py-gutter-md">
+                <span class="font-label text-label-sm ${p.track === 'Beginner' ? 'text-on-primary-container' : 'text-on-secondary-container'}">${p.track === 'Beginner' ? 'Beginner • Normal' : p.concept}</span>
+              </td>
+              <td class="px-gutter-md py-gutter-md">${diffBadgeHtml(p.difficulty)}</td>
+              <td class="px-gutter-md py-gutter-md text-right">
+                <div class="inline-flex items-center gap-gutter-xs">
+                  <button data-preview-id="${p.id}" type="button" aria-label="Quick preview #${p.id}" class="preview-btn glass-control tactile-press px-gutter-xs py-gutter-xs rounded text-on-surface-variant hover:text-on-primary-container">
+                    <i data-lucide="eye" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="glass-control tactile-press px-gutter-sm py-gutter-xs rounded text-label-sm text-on-primary-container hover:bg-primary-container">Solve →</button>
+                </div>
+              </td>
+            </tr>
+          `).join('');
+
+          tbody.querySelectorAll('.preview-btn').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openQuickPreview(Number(btn.getAttribute('data-preview-id')));
+            });
+          });
+
+          tbody.querySelectorAll('.prob-row').forEach((row) => {
+            row.addEventListener('click', () => openProblem(Number(row.getAttribute('data-prob-id'))));
+          });
+        }
+
+        const showingStart = filtered.length === 0 ? 0 : start + 1;
+        const showingEnd = Math.min(start + pageSize, filtered.length);
+        document.getElementById('all-pagination-info').textContent = `Showing ${showingStart}–${showingEnd} of ${filtered.length} problems`;
+        document.getElementById('all-page-indicator').textContent = `Page ${state.allPage} / ${totalPages}`;
+        document.getElementById('all-prev-btn').disabled = state.allPage <= 1;
+        document.getElementById('all-next-btn').disabled = state.allPage >= totalPages;
+        lucide.createIcons();
+      }
+
+      // ==================== 6. VIEW 2: BEGINNER (60) ====================
+      function renderBeginner() {
+        const begProblems = PROBLEMS.filter(p => p.track === 'Beginner');
+        const solvedEasy = begProblems.filter(p => p.difficulty === 'Easy' && state.solvedIds.includes(p.id)).length;
+        const solvedMed = begProblems.filter(p => p.difficulty === 'Medium' && state.solvedIds.includes(p.id)).length;
+        const solvedHard = begProblems.filter(p => p.difficulty === 'Hard' && state.solvedIds.includes(p.id)).length;
+
+        document.getElementById('beg-easy-stat').textContent = `${solvedEasy} / 25`;
+        document.getElementById('beg-med-stat').textContent = `${solvedMed} / 20`;
+        document.getElementById('beg-hard-stat').textContent = `${solvedHard} / 15`;
+
+        const q = state.begSearch.trim().toLowerCase();
+        const filtered = begProblems.filter((p) => {
+          if (state.begDifficulty !== 'All' && p.difficulty !== state.begDifficulty) return false;
+          if (q && !p.title.toLowerCase().includes(q) && !p.concept.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const grid = document.getElementById('beginner-grid');
+        grid.innerHTML = filtered.map((p) => `
+          <article data-prob-id="${p.id}" class="beg-card bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-primary hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                ${statusIconHtml(p.id)}
+                <span class="font-code text-code-sm text-on-surface-variant tabular-nums">#${p.id}</span>
+              </div>
+              ${diffBadgeHtml(p.difficulty)}
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface">${p.title}</h3>
+              <p class="font-body text-body-sm text-on-surface-variant line-clamp-2">${p.desc}</p>
+            </div>
+            <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-primary">Beginner • ${p.concept}</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Open Editor →</span>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('.beg-card').forEach((card) => {
+          card.addEventListener('click', () => openProblem(Number(card.getAttribute('data-prob-id'))));
+        });
+        lucide.createIcons();
+      }
+
+      // ==================== 7. VIEW 3: DSA CONCEPTS (740) ====================
+      function renderDSA() {
+        const foldersGrid = document.getElementById('dsa-folders-grid');
+        foldersGrid.innerHTML = DSA_FOLDERS.map((f) => {
+          const folderProbs = PROBLEMS.filter(p => p.folderId === f.id);
+          const solved = folderProbs.filter(p => state.solvedIds.includes(p.id)).length;
+          const pct = Math.round((solved / f.count) * 100);
+          const isActive = state.dsaFolder === f.id;
+          return `
+            <div data-folder-id="${f.id}" role="button" tabindex="0" class="dsa-folder-card bg-surface-container border rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change cursor-pointer ${
+              isActive ? 'border-primary bg-surface-container-high' : 'border-outline-variant hover:border-primary'
+            }">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <i data-lucide="${f.icon}" class="w-5 h-5 ${isActive ? 'text-primary' : 'text-secondary'}" aria-hidden="true"></i>
+                <span class="font-code text-code-sm text-on-surface-variant tabular-nums">${solved} / ${f.count}</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-on-surface">${f.name}</h3>
+              </div>
+              <div class="h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        foldersGrid.querySelectorAll('.dsa-folder-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            state.dsaFolder = card.getAttribute('data-folder-id');
+            state.dsaPage = 1;
+            renderDSA();
+          });
+        });
+
+        const activeFolder = DSA_FOLDERS.find(f => f.id === state.dsaFolder) || DSA_FOLDERS[0];
+        const folderProbs = PROBLEMS.filter(p => p.folderId === activeFolder.id);
+        const solvedCount = folderProbs.filter(p => state.solvedIds.includes(p.id)).length;
+
+        document.getElementById('dsa-active-folder-title').textContent = activeFolder.name;
+        document.getElementById('dsa-active-folder-count').textContent = `${solvedCount} / ${activeFolder.count} Solved`;
+
+        const filtered = folderProbs.filter(p => state.dsaDifficulty === 'All' || p.difficulty === state.dsaDifficulty);
+        const pageSize = 15;
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (state.dsaPage > totalPages) state.dsaPage = totalPages;
+        const start = (state.dsaPage - 1) * pageSize;
+        const items = filtered.slice(start, start + pageSize);
+
+        const tbody = document.getElementById('dsa-problems-tbody');
+        tbody.innerHTML = items.map((p) => `
+          <tr data-prob-id="${p.id}" class="dsa-row hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer">
+            <td class="px-gutter-md py-gutter-sm">${statusIconHtml(p.id)}</td>
+            <td class="px-gutter-md py-gutter-sm font-code text-code-sm text-on-surface-variant tabular-nums">#${p.id}</td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">${p.title}</td>
+            <td class="px-gutter-md py-gutter-sm">${diffBadgeHtml(p.difficulty)}</td>
+            <td class="px-gutter-md py-gutter-sm text-right">
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-outline-variant text-label-sm text-primary hover:bg-primary hover:text-on-primary">Solve</button>
+            </td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('.dsa-row').forEach((row) => {
+          row.addEventListener('click', () => openProblem(Number(row.getAttribute('data-prob-id'))));
+        });
+
+        document.getElementById('dsa-pagination-info').textContent = `Showing ${start + 1}–${Math.min(start + pageSize, filtered.length)} of ${filtered.length}`;
+        document.getElementById('dsa-page-indicator').textContent = `Page ${state.dsaPage} / ${totalPages}`;
+        document.getElementById('dsa-prev-btn').disabled = state.dsaPage <= 1;
+        document.getElementById('dsa-next-btn').disabled = state.dsaPage >= totalPages;
+        lucide.createIcons();
+      }
+
+      // ==================== 8. VIEW 4: CODE WORKSPACE & EXECUTION ENGINE ====================
+      function renderWorkspace() {
+        const p = PROBLEMS.find(item => item.id === state.activeProblemId) || PROBLEMS[0];
+        document.getElementById('ws-accepted-banner').hidden = true;
+        document.getElementById('ws-problem-title').textContent = `${p.id}. ${p.title}`;
+        document.getElementById('ws-track-badge').textContent = p.track === 'Beginner' ? 'Beginner • Normal' : 'DSA Concept';
+        document.getElementById('ws-concept-label').textContent = `Concept: ${p.concept}`;
+        document.getElementById('ws-problem-desc').textContent = p.desc;
+        document.getElementById('ws-solved-pill').hidden = !state.solvedIds.includes(p.id);
+
+        const diffEl = document.getElementById('ws-diff-badge');
+        diffEl.outerHTML = diffBadgeHtml(p.difficulty).replace('<span ', '<span id="ws-diff-badge" ');
+
+        document.getElementById('ws-examples-list').innerHTML = p.examples.map((ex, idx) => `
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-sm font-code text-code-sm flex flex-col gap-1">
+            <span class="text-on-surface-variant">Example ${idx + 1}:</span>
+            <div><span class="text-on-surface-variant">Input:</span> <span class="text-on-surface">${ex.input}</span></div>
+            <div><span class="text-on-surface-variant">Output:</span> <span class="text-primary">${ex.output}</span></div>
+          </div>
+        `).join('');
+
+        document.getElementById('ws-constraints-list').innerHTML = p.constraints.map(c => `<li>${c}</li>`).join('');
+
+        const langSelect = document.getElementById('ws-lang-select');
+        langSelect.value = state.activeLang;
+        const codeKey = `${p.id}_${state.activeLang}`;
+        document.getElementById('ws-code-editor').value = state.savedCode[codeKey] || getBoilerplate(p, state.activeLang);
+
+        document.getElementById('ws-console-status').textContent = 'Ready';
+        document.getElementById('ws-console-status').className = 'font-label text-label-sm text-on-surface-variant';
+        document.getElementById('ws-console-body').innerHTML = `<p class="font-body text-body-sm text-on-surface-variant">Click <strong>Run Code</strong> to test against sample cases or <strong>Submit Code</strong> to grade all test cases.</p>`;
+        lucide.createIcons();
+      }
+
+      function executeCode(isSubmit) {
+        const p = PROBLEMS.find(item => item.id === state.activeProblemId) || PROBLEMS[0];
+        const code = document.getElementById('ws-code-editor').value;
+        const langObj = LANGUAGES.find(l => l.id === state.activeLang) || LANGUAGES[0];
+        const consoleStatus = document.getElementById('ws-console-status');
+        const consoleBody = document.getElementById('ws-console-body');
+
+        state.savedCode[`${p.id}_${state.activeLang}`] = code;
+
+        // 1. Validate empty code
+        if (!code.trim()) {
+          consoleStatus.textContent = 'Syntax / Input Error';
+          consoleStatus.className = 'font-label text-label-sm text-error';
+          consoleBody.innerHTML = `
+            <div class="p-gutter-sm rounded bg-error-container border border-error text-on-error-container font-code text-code-sm">
+              <strong>Error:</strong> Editor is empty. Please write valid ${langObj.name} code before running.
+            </div>
+          `;
+          return;
+        }
+
+        // 2. Evaluate output / syntax heuristics
+        const hasPrint = /(print|printf|cout|System\.out|println!|console\.log|fmt\.Println|Console\.WriteLine)/i.test(code);
+        const hasReturnOrLogic = /(return|for|while|if|def |func |fn |class |int |let |const |val )/i.test(code);
+        let passed = false;
+        let actualOutput = '';
+
+        if (p.track === 'Beginner') {
+          if (p.expectedToken && code.includes(p.expectedToken) && hasPrint) {
+            passed = true;
+            actualOutput = p.examples[0].output;
+          } else if (!hasPrint) {
+            actualOutput = 'No output statement detected (e.g. print / printf / console.log).';
+          } else {
+            actualOutput = 'Output did not match expected value: ' + p.examples[0].output;
+          }
+        } else {
+          passed = hasReturnOrLogic && code.trim().length > 30;
+          actualOutput = passed ? p.examples[0].output : 'Incomplete implementation';
+        }
+
+        const runtimeMs = Math.floor(Math.random() * 14) + 4;
+        const statusLabel = passed ? 'Accepted' : (hasPrint || hasReturnOrLogic ? 'Wrong Answer' : 'Runtime Error');
+
+        // Record in Activity Log
+        state.activityLog.unshift({
+          problemId: p.id,
+          title: p.title,
+          track: p.track,
+          lang: langObj.name,
+          status: statusLabel,
+          runtime: `${runtimeMs} ms`,
+          time: 'Just now'
+        });
+        if (state.activityLog.length > 25) state.activityLog.pop();
+
+        if (passed) {
+          consoleStatus.textContent = `Passed (${runtimeMs} ms)`;
+          consoleStatus.className = 'font-label text-label-sm text-success';
+          consoleBody.innerHTML = p.examples.map((ex, idx) => `
+            <div class="p-gutter-sm rounded bg-surface-container-low border border-success flex flex-col gap-1 font-code text-code-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-success font-label text-label-sm">Case ${idx + 1} • Passed</span>
+                <span class="text-on-surface-variant tabular-nums">${runtimeMs} ms</span>
+              </div>
+              <div><span class="text-on-surface-variant">Input:</span> <span class="text-on-surface">${ex.input}</span></div>
+              <div><span class="text-on-surface-variant">Expected:</span> <span class="text-success">${ex.output}</span></div>
+              <div><span class="text-on-surface-variant">Actual:</span> <span class="text-success">${ex.output}</span></div>
+            </div>
+          `).join('');
+
+          if (isSubmit) {
+            if (!state.solvedIds.includes(p.id)) {
+              state.solvedIds.push(p.id);
+              state.langStats[state.activeLang] = (state.langStats[state.activeLang] || 0) + 1;
+            }
+            state.attemptedIds = state.attemptedIds.filter(id => id !== p.id);
+            document.getElementById('ws-solved-pill').hidden = false;
+            document.getElementById('ws-accepted-banner').hidden = false;
+            document.getElementById('ws-accepted-meta').textContent = `Runtime: ${runtimeMs} ms • Language: ${langObj.name} • Saved to Prehubs Profile`;
+          }
+        } else {
+          if (!state.solvedIds.includes(p.id) && !state.attemptedIds.includes(p.id)) {
+            state.attemptedIds.push(p.id);
+          }
+          consoleStatus.textContent = statusLabel;
+          consoleStatus.className = 'font-label text-label-sm text-error';
+          consoleBody.innerHTML = `
+            <div class="p-gutter-sm rounded bg-error-container border border-error flex flex-col gap-1 font-code text-code-sm text-on-error-container">
+              <div class="flex items-center justify-between">
+                <strong>Case 1 • ${statusLabel}</strong>
+                <span class="tabular-nums">${runtimeMs} ms</span>
+              </div>
+              <div>Input: ${p.examples[0].input}</div>
+              <div>Expected Output: ${p.examples[0].output}</div>
+              <div>Actual Output: ${actualOutput}</div>
+            </div>
+          `;
+        }
+
+        saveState();
+        updateHeaderCounters();
+        lucide.createIcons();
+      }
+
+      // ==================== 9. VIEW 5: PROFILE & LIVE MONITOR ====================
+      function renderProfile() {
+        const totalSolved = state.solvedIds.length;
+        const pct = totalSolved / 800;
+        const circumference = 326.73;
+        document.getElementById('prof-ring-circle').style.strokeDashoffset = String(circumference * (1 - pct));
+        document.getElementById('prof-ring-total').textContent = String(totalSolved);
+
+        const totalEasy = PROBLEMS.filter(p => p.difficulty === 'Easy').length;
+        const totalMed = PROBLEMS.filter(p => p.difficulty === 'Medium').length;
+        const totalHard = PROBLEMS.filter(p => p.difficulty === 'Hard').length;
+
+        const solvedEasy = PROBLEMS.filter(p => p.difficulty === 'Easy' && state.solvedIds.includes(p.id)).length;
+        const solvedMed = PROBLEMS.filter(p => p.difficulty === 'Medium' && state.solvedIds.includes(p.id)).length;
+        const solvedHard = PROBLEMS.filter(p => p.difficulty === 'Hard' && state.solvedIds.includes(p.id)).length;
+
+        document.getElementById('prof-easy-count').textContent = `${solvedEasy} / ${totalEasy}`;
+        document.getElementById('prof-med-count').textContent = `${solvedMed} / ${totalMed}`;
+        document.getElementById('prof-hard-count').textContent = `${solvedHard} / ${totalHard}`;
+
+        document.getElementById('prof-easy-bar').style.width = `${Math.round((solvedEasy / totalEasy) * 100)}%`;
+        document.getElementById('prof-med-bar').style.width = `${Math.round((solvedMed / totalMed) * 100)}%`;
+        document.getElementById('prof-hard-bar').style.width = `${Math.round((solvedHard / totalHard) * 100)}%`;
+
+        const begSolved = PROBLEMS.filter(p => p.track === 'Beginner' && state.solvedIds.includes(p.id)).length;
+        const dsaSolved = PROBLEMS.filter(p => p.track === 'DSA' && state.solvedIds.includes(p.id)).length;
+        document.getElementById('prof-beg-track').textContent = `${begSolved} / 60`;
+        document.getElementById('prof-dsa-track').textContent = `${dsaSolved} / 740`;
+
+        // Concept Mastery Breakdown (All 11 Topics)
+        const concepts = [
+          { name: 'Beginner Basics', topicFilter: 'Beginner • Normal', icon: 'sparkles', total: 60, solved: begSolved },
+          ...DSA_FOLDERS.map(f => ({
+            name: f.name,
+            topicFilter: f.name,
+            icon: f.icon,
+            total: f.count,
+            solved: PROBLEMS.filter(p => p.folderId === f.id && state.solvedIds.includes(p.id)).length
+          }))
+        ];
+        document.getElementById('prof-concept-bars').innerHTML = concepts.map(c => {
+          const cpct = Math.round((c.solved / c.total) * 100);
+          let tierLabel = 'Not Started';
+          let tierCls = 'bg-surface-container-highest text-on-surface-variant';
+          if (cpct >= 80) {
+            tierLabel = 'Mastered';
+            tierCls = 'bg-success-container text-on-success-container';
+          } else if (cpct >= 25) {
+            tierLabel = 'Proficient';
+            tierCls = 'bg-primary-container text-on-primary-container';
+          } else if (c.solved > 0) {
+            tierLabel = 'Practicing';
+            tierCls = 'bg-warning-container text-on-warning-container';
+          }
+          return `
+            <div data-concept-filter="${c.topicFilter}" role="button" tabindex="0" class="prof-concept-card glass-control tactile-press rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <i data-lucide="${c.icon}" class="w-4 h-4 text-on-primary-container shrink-0" aria-hidden="true"></i>
+                  <span class="font-title text-title-md text-on-surface">${c.name}</span>
+                </div>
+                <span class="px-gutter-xs py-0.5 rounded-full font-label text-label-sm ${tierCls} shrink-0">${tierLabel}</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between text-label-sm">
+                  <span class="font-code text-on-surface-variant tabular-nums">${c.solved} / ${c.total} Solved</span>
+                  <span class="font-code text-on-primary-container tabular-nums">${cpct}%</span>
+                </div>
+                <div class="h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: ${cpct}%"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.prof-concept-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            state.allTopic = card.getAttribute('data-concept-filter');
+            state.allPage = 1;
+            switchView('all');
+          });
+        });
+
+        // Language Usage Stats (All 10 Languages)
+        const allLangCards = LANGUAGES.map((l) => ({
+          id: l.id,
+          name: l.name,
+          count: state.langStats[l.id] || 0
+        })).sort((a, b) => b.count - a.count);
+
+        const maxLangCount = Math.max(10, ...allLangCards.map(l => l.count));
+        document.getElementById('prof-lang-stats').innerHTML = allLangCards.map((lang) => {
+          let tier = 'Not Started';
+          let tierCls = 'bg-surface-container-highest text-on-surface-variant';
+          if (lang.count >= 10) {
+            tier = 'Mastered';
+            tierCls = 'bg-success-container text-on-success-container';
+          } else if (lang.count >= 5) {
+            tier = 'Proficient';
+            tierCls = 'bg-primary-container text-on-primary-container';
+          } else if (lang.count >= 1) {
+            tier = 'Practicing';
+            tierCls = 'bg-warning-container text-on-warning-container';
+          }
+          const lpct = Math.min(100, Math.round((lang.count / maxLangCount) * 100));
+          return `
+            <div class="glass-control rounded-md p-gutter-sm flex flex-col justify-between gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface">${lang.name}</span>
+                <span class="px-gutter-xs py-0.5 rounded-full font-label text-label-sm ${tierCls}">${tier}</span>
+              </div>
+              <div class="flex items-center justify-between text-label-sm">
+                <span class="font-code text-on-primary-container tabular-nums">${lang.count} solved</span>
+                <span class="font-code text-on-surface-variant tabular-nums">${lpct}%</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width: ${lpct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // 16-week Heatmap (112 days)
+        const heatmap = document.getElementById('prof-heatmap');
+        let cells = '';
+        for (let i = 0; i < 112; i++) {
+          const level = (i * 7 + totalSolved) % 5;
+          const colorClass = level === 0 ? 'bg-surface-container-highest' : level === 1 ? 'bg-primary-container' : level <= 3 ? 'bg-success-container' : 'bg-success';
+          cells += `<div class="h-3.5 rounded-sm ${colorClass}" title="Day ${i + 1}"></div>`;
+        }
+        heatmap.innerHTML = cells;
+
+        // Recent Activity Table
+        document.getElementById('prof-activity-tbody').innerHTML = state.activityLog.map((log) => {
+          const badgeCls = log.status === 'Accepted'
+            ? 'bg-success-container text-on-success-container'
+            : 'bg-error-container text-on-error-container';
+          return `
+            <tr data-prob-id="${log.problemId}" class="act-row glass-row cursor-pointer transition-colors duration-state-change">
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">#${log.problemId} ${log.title}</td>
+              <td class="px-gutter-md py-gutter-sm font-label text-label-sm ${log.track === 'Beginner' ? 'text-on-primary-container' : 'text-on-secondary-container'}">${log.track}</td>
+              <td class="px-gutter-md py-gutter-sm font-code text-code-sm text-on-surface">${log.lang}</td>
+              <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-0.5 rounded-full font-label text-label-sm ${badgeCls}">${log.status}</span></td>
+              <td class="px-gutter-md py-gutter-sm font-code text-code-sm text-on-surface-variant tabular-nums">${log.runtime}</td>
+              <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface-variant text-right tabular-nums">${log.time}</td>
+            </tr>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.act-row').forEach((row) => {
+          row.addEventListener('click', () => openProblem(Number(row.getAttribute('data-prob-id'))));
+        });
+      }
+
+      // ==================== 10. EVENT BINDINGS ====================
+      document.getElementById('brand-home-btn').addEventListener('click', () => switchView('all'));
+      document.getElementById('header-profile-pill').addEventListener('click', () => switchView('profile'));
+      document.getElementById('profile-continue-btn').addEventListener('click', () => switchView('workspace'));
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav')));
+      });
+
+      // All Problems controls
+      document.getElementById('all-search-input').addEventListener('input', (e) => {
+        state.allSearch = e.target.value;
+        state.allPage = 1;
+        renderAllProblems();
+      });
+      document.getElementById('all-status-select').addEventListener('change', (e) => {
+        state.allStatus = e.target.value;
+        state.allPage = 1;
+        renderAllProblems();
+      });
+      const diffTrigger = document.getElementById('all-diff-trigger');
+      const diffPopover = document.getElementById('all-diff-popover');
+      const diffTriggerLabel = document.getElementById('all-diff-trigger-label');
+
+      diffTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = diffPopover.hidden;
+        diffPopover.hidden = !isHidden;
+        diffTrigger.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!diffPopover.hidden && !diffPopover.contains(e.target) && !diffTrigger.contains(e.target)) {
+          diffPopover.hidden = true;
+          diffTrigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.querySelectorAll('.all-diff-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.allDifficulty = btn.getAttribute('data-diff');
+          state.allPage = 1;
+          diffTriggerLabel.textContent = state.allDifficulty === 'All' ? 'Filter' : `Filter: ${state.allDifficulty}`;
+          document.querySelectorAll('.all-diff-btn').forEach(b => {
+            b.classList.remove('bg-primary', 'text-on-primary');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          diffPopover.hidden = true;
+          diffTrigger.setAttribute('aria-expanded', 'false');
+          renderAllProblems();
+        });
+      });
+      document.getElementById('all-prev-btn').addEventListener('click', () => {
+        if (state.allPage > 1) { state.allPage--; renderAllProblems(); }
+      });
+      document.getElementById('all-next-btn').addEventListener('click', () => {
+        state.allPage++; renderAllProblems();
+      });
+
+      // Beginner controls
+      document.querySelectorAll('.beg-diff-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.begDifficulty = btn.getAttribute('data-beg-diff');
+          document.querySelectorAll('.beg-diff-btn').forEach(b => b.classList.remove('bg-primary', 'text-on-primary'));
+          btn.classList.add('bg-primary', 'text-on-primary');
+          renderBeginner();
+        });
+      });
+      document.getElementById('beg-search-input').addEventListener('input', (e) => {
+        state.begSearch = e.target.value;
+        renderBeginner();
+      });
+
+      // DSA controls
+      document.querySelectorAll('.dsa-diff-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.dsaDifficulty = btn.getAttribute('data-dsa-diff');
+          state.dsaPage = 1;
+          document.querySelectorAll('.dsa-diff-btn').forEach(b => b.classList.remove('bg-primary', 'text-on-primary'));
+          btn.classList.add('bg-primary', 'text-on-primary');
+          renderDSA();
+        });
+      });
+      document.getElementById('dsa-prev-btn').addEventListener('click', () => {
+        if (state.dsaPage > 1) { state.dsaPage--; renderDSA(); }
+      });
+      document.getElementById('dsa-next-btn').addEventListener('click', () => {
+        state.dsaPage++; renderDSA();
+      });
+
+      // Workspace controls
+      document.getElementById('ws-back-btn').addEventListener('click', () => switchView('all'));
+      document.getElementById('ws-lang-select').addEventListener('change', (e) => {
+        state.activeLang = e.target.value;
+        const p = PROBLEMS.find(item => item.id === state.activeProblemId) || PROBLEMS[0];
+        const codeKey = `${p.id}_${state.activeLang}`;
+        document.getElementById('ws-code-editor').value = state.savedCode[codeKey] || getBoilerplate(p, state.activeLang);
+        saveState();
+      });
+      document.getElementById('ws-code-editor').addEventListener('input', (e) => {
+        state.savedCode[`${state.activeProblemId}_${state.activeLang}`] = e.target.value;
+        saveState();
+      });
+      document.getElementById('ws-reset-btn').addEventListener('click', () => {
+        const p = PROBLEMS.find(item => item.id === state.activeProblemId) || PROBLEMS[0];
+        const fresh = getBoilerplate(p, state.activeLang);
+        document.getElementById('ws-code-editor').value = fresh;
+        state.savedCode[`${p.id}_${state.activeLang}`] = fresh;
+        saveState();
+      });
+      document.getElementById('ws-run-btn').addEventListener('click', () => executeCode(false));
+      document.getElementById('ws-submit-btn').addEventListener('click', () => executeCode(true));
+      document.getElementById('ws-next-problem-btn').addEventListener('click', () => {
+        const nextId = state.activeProblemId < 800 ? state.activeProblemId + 1 : 1;
+        openProblem(nextId);
+      });
+
+      // Quick Preview Modal controls
+      const qpModal = document.getElementById('quick-preview-modal');
+      document.getElementById('qp-close-btn').addEventListener('click', () => { qpModal.hidden = true; });
+      document.getElementById('qp-cancel-btn').addEventListener('click', () => { qpModal.hidden = true; });
+      qpModal.addEventListener('click', (e) => { if (e.target === qpModal) qpModal.hidden = true; });
+
+      // Boot
+      switchView(state.activeView || 'all');
+    })();
+  </script>
+
+
+</body></html>

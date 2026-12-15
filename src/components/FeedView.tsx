@@ -35,8 +35,10 @@ interface FeedViewProps {
 
 const CATEGORIES: Array<'All' | OpportunityCategory> = [
   'All',
-  'Startup Job',
-  'Company Referral',
+  'Product Company / MNC',
+  'Company Careers',
+  'Govt Startup Portal',
+  'Govt Skill Portal',
   'TN Exam',
   'TN Scholarship',
   'PwD Opportunity',
@@ -233,12 +235,12 @@ export function FeedView({
               onClick={() =>
                 onAskMentor(
                   `Based on my current skills (${profile.skills.join(', ')}), create a step-by-step 90-day Tamil + English roadmap to close my skill gaps for Chennai startups like Zoho and Freshworks.`,
-                  true,
+                  false,
                 )
               }
               className="mt-4 w-full rounded-lg bg-slate-900 px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-slate-800 whitespace-nowrap"
             >
-              Generate Gap Plan (Deep Thinking)
+              Generate 90-Day Gap Plan
             </button>
           </section>
         </aside>
@@ -681,7 +683,7 @@ export function FeedView({
                       onClick={() =>
                         onAskMentor(
                           `Guide me in Tamil + English to become job-ready for "${r.role}". My matched skills are ${r.matched_skills.join(', ') || 'basic'} and I need to learn ${r.missing_skills.join(', ') || 'advanced system design'}.`,
-                          true,
+                          false,
                         )
                       }
                       className="text-xs font-medium text-[#1D4ED8] hover:underline"

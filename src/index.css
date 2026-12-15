@@ -35,3 +35,91 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Prehubs Light Glassmorphism Surface System */
+@keyframes prehubsFadeSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes prehubsModalEnter {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.prehubs-root {
+  font-family: "Radio Canada Big", "Noto Sans Tamil", system-ui, sans-serif;
+}
+
+.prehubs-headline {
+  font-family: "Wix Madefor Display", "Noto Sans Tamil", system-ui, sans-serif;
+}
+
+.prehubs-code {
+  font-family: "Red Hat Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.prehubs-canvas {
+  background-color: #F8FAFC;
+  background-image:
+    radial-gradient(at 12% 8%, rgba(2, 132, 199, 0.08) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(79, 70, 229, 0.07) 0px, transparent 46%),
+    radial-gradient(at 50% 92%, rgba(14, 165, 233, 0.06) 0px, transparent 50%);
+}
+
+.prehubs-glass-header {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(2, 132, 199, 0.14);
+  box-shadow: 0 4px 24px -10px rgba(15, 23, 42, 0.08);
+}
+
+.prehubs-glass-panel {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(2, 132, 199, 0.16);
+  box-shadow: 0 12px 36px -14px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.prehubs-glass-control {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.prehubs-glass-control:hover,
+.prehubs-glass-control:focus-within {
+  border-color: rgba(2, 132, 199, 0.55);
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.12), 0 6px 16px -6px rgba(2, 132, 199, 0.22);
+}
+
+.prehubs-glass-popover {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(2, 132, 199, 0.24);
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.18), 0 0 20px -8px rgba(2, 132, 199, 0.20);
+}
+
+.prehubs-glass-row:hover {
+  background: rgba(224, 242, 254, 0.45);
+}
+
+.prehubs-tactile-press {
+  transition: transform 120ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.prehubs-tactile-press:active {
+  transform: scale(0.97);
+}
+
+.prehubs-animate-accepted {
+  animation: prehubsFadeSlideIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.prehubs-animate-modal {
+  animation: prehubsModalEnter 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+

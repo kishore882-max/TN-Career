@@ -15,6 +15,7 @@ import {
   updateActiveProfile,
 } from './db.ts';
 import {
+  GeminiRouteError,
   runCareerAgentChat,
   summarizeAndTagOpportunity,
   type AgentChatTurn,
@@ -334,14 +335,25 @@ export async function createApiApp(): Promise<Express> {
         required_skills: draft.required_skills,
         gender_tag: draft.gender_tag,
         pwd_eligible: draft.pwd_eligible,
+        pwd_only: draft.category === 'PwD Opportunity',
+        eligible_stages: ['College Student', 'Graduate', 'Job Seeker', 'Startup Founder'],
+        is_job_opening:
+          draft.category === 'Product Company / MNC' || draft.category === 'Company Careers',
         pwd_benefit_note: draft.pwd_benefit_note,
         direct_link,
+        link_label: `Visit ${source_name}`,
+        fallback_link: direct_link,
+        portal_note: 'Verified official submission summarized with Gemini.',
         source_name,
         last_date,
       });
 
       res.status(201).json({ opportunity: saved });
     } catch (err) {
+      if (err instanceof GeminiRouteError) {
+        res.status(err.status).json({ error: err.message, errorCode: err.code });
+        return;
+      }
       res.status(500).json({
         error: err instanceof Error ? err.message : 'Gemini Tamil summarization failed.',
       });
@@ -398,6 +410,7 @@ export async function createApiApp(): Promise<Express> {
         post_type,
         content,
         project_link: projectLink,
+        link_label: projectLink ? 'Open Verified Link' : '',
       });
       res.status(201).json({ post: created });
     } catch (err) {
@@ -580,6 +593,10 @@ export async function createApiApp(): Promise<Express> {
 
       res.json(reply);
     } catch (err) {
+      if (err instanceof GeminiRouteError) {
+        res.status(err.status).json({ error: err.message, errorCode: err.code });
+        return;
+      }
       const msg = err instanceof Error ? err.message : 'AI Career Mentor request failed.';
       res.status(500).json({ error: msg });
     }

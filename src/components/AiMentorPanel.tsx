@@ -13,6 +13,7 @@ interface AiMentorPanelProps {
   loading: boolean;
   error: string;
   onSendMessage: (text: string) => Promise<void>;
+  onRetryFastChat?: () => void;
   onClearChat: () => void;
   mode: 'page' | 'drawer';
   onCloseDrawer?: () => void;
@@ -28,6 +29,7 @@ export function AiMentorPanel({
   loading,
   error,
   onSendMessage,
+  onRetryFastChat,
   onClearChat,
   mode,
   onCloseDrawer,
@@ -232,8 +234,17 @@ export function AiMentorPanel({
           )}
 
           {error && (
-            <div className="rounded-lg border border-[#B91C1C]/30 bg-[#B91C1C]/5 p-3 text-xs text-[#B91C1C]">
-              {error}
+            <div className="rounded-lg border border-[#B91C1C]/30 bg-[#B91C1C]/5 p-3.5 text-xs text-[#B91C1C] space-y-2">
+              <p className="leading-relaxed">{error}</p>
+              {onRetryFastChat && (
+                <button
+                  type="button"
+                  onClick={onRetryFastChat}
+                  className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
+                >
+                  Retry with Fast Chat
+                </button>
+              )}
             </div>
           )}
 
